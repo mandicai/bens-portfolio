@@ -838,3 +838,32 @@ button {
   .writing-title { font-size: 20px; }
   .panel-grid { grid-template-columns: 1fr; }
 }
+
+/* ===== FISHTANK PAGE ===== */
+#page-fishtank {
+  padding: 24px 32px 32px;
+  height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.tank-wrap {
+  flex: 1;
+  min-height: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #0b1020;
+  position: relative;
+}
+
+.tank-wrap canvas {
+  display: block;
+}
+
+@media (max-width: 768px) {
+  #page-fishtank {
+    padding: 70px 16px 20px;
+  }
+}

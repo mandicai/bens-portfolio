@@ -30,7 +30,7 @@ interface Writing {
   panels?: Panel[];
 }
 
-type Page = 'visual' | 'writing' | 'process' | 'about' | 'detail';
+type Page = 'visual' | 'writing' | 'process' | 'about' | 'fishtank' | 'detail';
 
 // ===== PROJECT DATA =====
 const CDN = 'https://images.squarespace-cdn.com/content/v1/63319e414f150d1e4dec908b';
@@ -290,6 +290,20 @@ let currentFilter = 'all';
 let currentWritingFilter = 'all';
 let previousPage: Page = 'visual';
 
+// ===== FISHTANK (lazy init) =====
+interface TankHandle { pause(): void; resume(): void; }
+let tankInstance: TankHandle | null = null;
+let tankInitializing = false;
+
+async function initTank(): Promise<void> {
+  if (tankInstance || tankInitializing) return;
+  tankInitializing = true;
+  const tankEl = document.getElementById('tank-canvas-wrap') as HTMLElement;
+  const { FishTank } = await import('./tank/FishTank');
+  tankInstance = await FishTank.create(tankEl);
+  tankInitializing = false;
+}
+
 // ===== ELEMENTS =====
 const grid              = document.getElementById('grid') as HTMLElement;
 const filterBtns        = document.querySelectorAll<HTMLButtonElement>('#filters .filter');
@@ -309,17 +323,29 @@ function showPage(page: Page): void {
   document.getElementById(`page-${page}`)?.classList.remove('hidden');
 
   navItems.forEach(el => {
-    const match = el.dataset['page'] === page || (page === 'detail' && el.dataset['page'] === 'writing');
-    el.classList.toggle('active', match);
+    const activePage = page === 'detail' ? previousPage : page;
+    el.classList.toggle('active', el.dataset['page'] === activePage);
   });
 
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 function navigateTo(page: Page): void {
-  if (page !== 'detail') previousPage = page;
+  if (page !== 'detail') {
+    // Pause tank when leaving fishtank
+    if (previousPage === 'fishtank' && tankInstance) tankInstance.pause();
+    previousPage = page;
+  }
   showPage(page);
   closeSidebar();
+
+  if (page === 'fishtank') {
+    if (tankInstance) {
+      tankInstance.resume();
+    } else {
+      initTank();
+    }
+  }
 }
 
 // ===== LABEL HELPERS =====
