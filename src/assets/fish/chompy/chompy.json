@@ -1,0 +1,272 @@
+{
+	"frames": {
+		"fish_00000.png": {
+			"frame": {
+				"x": 0,
+				"y": 0,
+				"w": 108,
+				"h": 73
+			},
+			"rotated": false,
+			"trimmed": true,
+			"spriteSourceSize": {
+				"x": 147,
+				"y": 92,
+				"w": 108,
+				"h": 73
+			},
+			"sourceSize": {
+				"w": 480,
+				"h": 270
+			}
+		},
+		"fish_00002.png": {
+			"frame": {
+				"x": 109,
+				"y": 0,
+				"w": 105,
+				"h": 73
+			},
+			"rotated": false,
+			"trimmed": true,
+			"spriteSourceSize": {
+				"x": 148,
+				"y": 92,
+				"w": 105,
+				"h": 73
+			},
+			"sourceSize": {
+				"w": 480,
+				"h": 270
+			}
+		},
+		"fish_00004.png": {
+			"frame": {
+				"x": 218,
+				"y": 0,
+				"w": 104,
+				"h": 75
+			},
+			"rotated": false,
+			"trimmed": true,
+			"spriteSourceSize": {
+				"x": 147,
+				"y": 90,
+				"w": 104,
+				"h": 75
+			},
+			"sourceSize": {
+				"w": 480,
+				"h": 270
+			}
+		},
+		"fish_00006.png": {
+			"frame": {
+				"x": 327,
+				"y": 0,
+				"w": 108,
+				"h": 76
+			},
+			"rotated": false,
+			"trimmed": true,
+			"spriteSourceSize": {
+				"x": 146,
+				"y": 90,
+				"w": 108,
+				"h": 76
+			},
+			"sourceSize": {
+				"w": 480,
+				"h": 270
+			}
+		},
+		"fish_00008.png": {
+			"frame": {
+				"x": 436,
+				"y": 0,
+				"w": 107,
+				"h": 73
+			},
+			"rotated": false,
+			"trimmed": true,
+			"spriteSourceSize": {
+				"x": 146,
+				"y": 93,
+				"w": 107,
+				"h": 73
+			},
+			"sourceSize": {
+				"w": 480,
+				"h": 270
+			}
+		},
+		"fish_00010.png": {
+			"frame": {
+				"x": 545,
+				"y": 0,
+				"w": 109,
+				"h": 73
+			},
+			"rotated": false,
+			"trimmed": true,
+			"spriteSourceSize": {
+				"x": 142,
+				"y": 90,
+				"w": 109,
+				"h": 73
+			},
+			"sourceSize": {
+				"w": 480,
+				"h": 270
+			}
+		},
+		"fish_00012.png": {
+			"frame": {
+				"x": 654,
+				"y": 0,
+				"w": 90,
+				"h": 74
+			},
+			"rotated": false,
+			"trimmed": true,
+			"spriteSourceSize": {
+				"x": 151,
+				"y": 91,
+				"w": 90,
+				"h": 74
+			},
+			"sourceSize": {
+				"w": 480,
+				"h": 270
+			}
+		},
+		"fish_00014.png": {
+			"frame": {
+				"x": 763,
+				"y": 0,
+				"w": 64,
+				"h": 73
+			},
+			"rotated": false,
+			"trimmed": true,
+			"spriteSourceSize": {
+				"x": 165,
+				"y": 91,
+				"w": 64,
+				"h": 73
+			},
+			"sourceSize": {
+				"w": 480,
+				"h": 270
+			}
+		},
+		"fish_00016.png": {
+			"frame": {
+				"x": 872,
+				"y": 0,
+				"w": 46,
+				"h": 73
+			},
+			"rotated": false,
+			"trimmed": true,
+			"spriteSourceSize": {
+				"x": 173,
+				"y": 93,
+				"w": 46,
+				"h": 73
+			},
+			"sourceSize": {
+				"w": 480,
+				"h": 270
+			}
+		},
+		"fish_00018.png": {
+			"frame": {
+				"x": 981,
+				"y": 0,
+				"w": 65,
+				"h": 74
+			},
+			"rotated": false,
+			"trimmed": true,
+			"spriteSourceSize": {
+				"x": 163,
+				"y": 91,
+				"w": 65,
+				"h": 74
+			},
+			"sourceSize": {
+				"w": 480,
+				"h": 270
+			}
+		},
+		"fish_00020.png": {
+			"frame": {
+				"x": 1090,
+				"y": 0,
+				"w": 91,
+				"h": 73
+			},
+			"rotated": false,
+			"trimmed": true,
+			"spriteSourceSize": {
+				"x": 153,
+				"y": 93,
+				"w": 91,
+				"h": 73
+			},
+			"sourceSize": {
+				"w": 480,
+				"h": 270
+			}
+		},
+		"fish_00022.png": {
+			"frame": {
+				"x": 1199,
+				"y": 0,
+				"w": 108,
+				"h": 73
+			},
+			"rotated": false,
+			"trimmed": true,
+			"spriteSourceSize": {
+				"x": 148,
+				"y": 92,
+				"w": 108,
+				"h": 73
+			},
+			"sourceSize": {
+				"w": 480,
+				"h": 270
+			}
+		}
+	},
+	"animations": {
+		"fish": [
+			"fish_00000.png",
+			"fish_00002.png",
+			"fish_00004.png",
+			"fish_00006.png",
+			"fish_00008.png",
+			"fish_00010.png",
+			"fish_00012.png",
+			"fish_00014.png",
+			"fish_00016.png",
+			"fish_00018.png",
+			"fish_00020.png",
+			"fish_00022.png"
+		]
+	},
+	"meta": {
+		"app": "https://www.codeandweb.com/texturepacker",
+		"version": "1.1",
+		"image": "chompy.png",
+		"format": "RGBA8888",
+		"size": {
+			"w": 1308,
+			"h": 76
+		},
+		"scale": "0.25",
+		"smartupdate": "$TexturePacker:SmartUpdate:afdce38d65d1c0b608c981c9ad322c3a:d5fd09ac49856b8a8d2a9dc1ce366ed3:0b1757dae424b7990914c20487f4e34a$"
+	}
+}
