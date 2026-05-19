@@ -53,7 +53,7 @@ export class FishTank {
   private seaweeds: Seaweed[] = [];
   private time = 0;
   private paused = false;
-  private resizeRAF: number | null = null;
+  private resizeTimer: ReturnType<typeof setTimeout> | null = null;
 
   private constructor(root: HTMLElement) {
     this.root = root;
@@ -109,18 +109,18 @@ export class FishTank {
 
   destroy(): void {
     this.resizeObserver?.disconnect();
-    if (this.resizeRAF !== null) cancelAnimationFrame(this.resizeRAF);
+    if (this.resizeTimer !== null) clearTimeout(this.resizeTimer);
     this.app.destroy(true);
     this.root.innerHTML = '';
   }
 
   private setupResize(): void {
     this.resizeObserver = new ResizeObserver(() => {
-      if (this.resizeRAF !== null) cancelAnimationFrame(this.resizeRAF);
-      this.resizeRAF = requestAnimationFrame(() => {
-        this.resizeRAF = null;
+      if (this.resizeTimer !== null) clearTimeout(this.resizeTimer);
+      this.resizeTimer = setTimeout(() => {
+        this.resizeTimer = null;
         this.onResize();
-      });
+      }, 80);
     });
     this.resizeObserver.observe(this.root);
   }
