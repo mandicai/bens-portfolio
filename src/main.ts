@@ -253,6 +253,18 @@ const projects: Project[] = [
     tools: ['Tools used to make this here.'],
   },
   {
+    id: 'hannah',
+    title: 'Hannah',
+    category: 'illustration',
+    year: 2025,
+    description: 'Description here.',
+    detail: 'Details here.',
+    img: `${base}materials/hannah.png`,
+    gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
+    size: 'half',
+    tools: ['Tools used to make this here.'],
+  },
+  {
     id: 'ben-jerry',
     title: 'Ben and Jerry',
     category: 'illustration',
@@ -289,143 +301,29 @@ const projects: Project[] = [
     tools: ['Tools used to make this here.'],
   },
   {
-    id: 'hannah',
-    title: 'Hannah',
+    id: 'agentman',
+    title: 'Agentman',
     category: 'illustration',
     year: 2025,
     description: 'Description here.',
     detail: 'Details here.',
-    img: `${base}materials/hannah.png`,
+    img: `${base}materials/agentman.png`,
     gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
     size: 'half',
     tools: ['Tools used to make this here.'],
   },
-  // Commented-out CDN projects removed — use local /materials/ files above
-  // {
-  //   id: 'lady-drink',
-  //   title: 'Lady Drink',
-  //   category: 'illustration',
-  //   year: 2024,
-  //   description: 'Character illustration. Procreate.',
-  //   detail: 'A character study in color and gesture — the particular posture of someone who has earned their drink.',
-  //   img: `${CDN}/41bfdd21-f417-48c3-b118-d83c2254ef0e/ladydrink.png`,
-  //   gradient: 'linear-gradient(145deg, #e8d0c0 0%, #c09070 100%)',
-  //   size: 'half',
-  //   tools: ['Procreate', 'Character Illustration'],
-  // },
-  // {
-  //   id: 'purple-sleep',
-  //   title: 'Purple Sleep',
-  //   category: 'illustration',
-  //   year: 2024,
-  //   description: 'Figure illustration. Procreate.',
-  //   detail: 'A resting figure in purple tones. Part of an ongoing series of mood studies exploring rest and stillness.',
-  //   img: `${CDN}/902da087-fe84-441d-86ae-0333b6565ad6/purplesleep.png`,
-  //   gradient: 'linear-gradient(145deg, #d0c0e8 0%, #8060a8 100%)',
-  //   size: 'half',
-  //   tools: ['Procreate', 'Figure Drawing'],
-  // },
-  // {
-  //   id: 'gene-records',
-  //   title: 'Gene Records',
-  //   category: 'illustration',
-  //   year: 2023,
-  //   description: 'Album cover and merchandise design for Gene Records.',
-  //   detail: 'A full visual identity for a music project — album artwork, socks, sunglasses, and record sleeves. Illustrated in Procreate, finished in Illustrator.',
-  //   img: `${CDN}/e95292e7-3368-4450-bf43-178a2785cee7/genecover.jpg`,
-  //   gallery: [
-  //     `${CDN}/1afb3c0d-8b28-4862-bf82-a4158768a5c3/genesocks.jpg`,
-  //     `${CDN}/d6c54e02-4862-493c-bcc7-c2fc92fc7032/genesunnies.jpg`,
-  //     `${CDN}/687153a0-615f-418d-9d3c-e1f008df581e/generecords.jpg`,
-  //   ],
-  //   gradient: 'linear-gradient(145deg, #f0e0c0 0%, #c8a060 100%)',
-  //   size: 'full',
-  //   tools: ['Procreate', 'Illustrator', 'Merch Design'],
-  // },
-  // {
-  //   id: 'runners-high',
-  //   title: "Runner's High",
-  //   category: 'illustration',
-  //   year: 2024,
-  //   description: 'Figure in motion. Procreate.',
-  //   detail: 'Capturing that particular state of euphoria mid-run — the moment when effort tips into something else entirely.',
-  //   img: `${CDN}/6e7c248b-74ca-483e-b4e8-67bded58f8b2/runnershigh.png`,
-  //   gradient: 'linear-gradient(145deg, #c8e0d0 0%, #60a870 100%)',
-  //   size: 'half',
-  //   tools: ['Procreate', 'Figure Illustration'],
-  // },
-  // {
-  //   id: 'saw-the-light',
-  //   title: 'Saw the Light',
-  //   category: 'illustration',
-  //   year: 2023,
-  //   description: 'Character illustration. Procreate.',
-  //   detail: 'A character in the moment of realization — whatever that realization might be is left to the viewer.',
-  //   img: `${CDN}/9458d662-cca9-4737-a709-79050bc0504b/sawthelight.png`,
-  //   gradient: 'linear-gradient(145deg, #f8e8b0 0%, #d0a820 100%)',
-  //   size: 'half',
-  //   tools: ['Procreate', 'Character Illustration'],
-  // },
-  // {
-  //   id: 'murder-man',
-  //   title: 'Murder Man',
-  //   category: 'illustration',
-  //   year: 2023,
-  //   description: 'Character design. Procreate.',
-  //   detail: 'A stylized character study — the kind of figure who shows up unexpectedly and changes the plot.',
-  //   img: `${CDN}/c62efd9f-0068-40e9-a5c9-0e152154f2be/murderman.png`,
-  //   gradient: 'linear-gradient(145deg, #e0c8c8 0%, #a05050 100%)',
-  //   size: 'half',
-  //   tools: ['Procreate', 'Character Design'],
-  // },
-  // {
-  //   id: 'bad-eggs',
-  //   title: 'Bad Eggs',
-  //   category: 'animation',
-  //   year: 2023,
-  //   description: '3rd place finalist in Ohio University\'s 48 Hour Shootout (30+ entries). Writer, director, actor.',
-  //   detail: 'Made in 48 hours with a small crew and a very specific premise. Third place out of 30+ entries. Playing the lead was not the original plan.',
-  //   img: `${CDN}/1673385432930-JE6A7ALPY79MLVF1HX32/filmstill.png`,
-  //   gradient: 'linear-gradient(145deg, #e0d8c8 0%, #988058 100%)',
-  //   size: 'half',
-  //   tools: ['Film', 'Direction', '48hr Competition'],
-  // },
-  // {
-  //   id: 'skyline',
-  //   title: 'Skyline',
-  //   category: 'motion',
-  //   year: 2023,
-  //   description: 'Logo design series. Adobe Illustrator.',
-  //   detail: 'A set of skyline-based logo concepts — each city reduced to its most iconic silhouette and made usable as a mark.',
-  //   img: `${CDN}/3150b3dc-75c9-46d4-a467-a8ef83c379af/skylinelogos.png`,
-  //   gradient: 'linear-gradient(145deg, #d0d8e0 0%, #6888a0 100%)',
-  //   size: 'half',
-  //   tools: ['Illustrator', 'Logo Design'],
-  // },
-  // {
-  //   id: 'carmans-classic',
-  //   title: "Carman's Classic",
-  //   category: 'motion',
-  //   year: 2022,
-  //   description: 'Brand identity and logo design. Adobe Illustrator.',
-  //   detail: 'A logo and visual identity built to feel timeless — the kind of mark that looks like it has always existed.',
-  //   img: `${CDN}/48d0ec8f-e22f-450b-bc56-d2bc588a7c4e/carmansclassic.png`,
-  //   gradient: 'linear-gradient(145deg, #e8e0d0 0%, #b0a078 100%)',
-  //   size: 'half',
-  //   tools: ['Illustrator', 'Brand Identity'],
-  // },
-  // {
-  //   id: 'girl-face',
-  //   title: 'Girl Face',
-  //   category: 'illustration',
-  //   year: 2024,
-  //   description: 'Portrait illustration. Procreate.',
-  //   detail: 'A portrait study focused on light, structure, and the way a face carries a mood without needing to perform it.',
-  //   img: `${CDN}/8bf13085-382d-4c91-bfbf-688c1a8cf422/girlface.png`,
-  //   gradient: 'linear-gradient(145deg, #f0d8c8 0%, #c8a090 100%)',
-  //   size: 'half',
-  //   tools: ['Procreate', 'Portrait Illustration'],
-  // },
+  {
+    id: 'alien',
+    title: 'Alien',
+    category: 'illustration',
+    year: 2025,
+    description: 'Description here.',
+    detail: 'Details here.',
+    img: `${base}materials/alien.png`,
+    gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
+    size: 'half',
+    tools: ['Tools used to make this here.'],
+  },
 ];
 
 // ===== WRITING DATA =====
@@ -813,6 +711,21 @@ menuToggle.addEventListener('click', () => {
 });
 
 sidebarOverlay.addEventListener('click', closeSidebar);
+
+// ===== PROCESS GRID =====
+const processImages = [
+  'class-2.png', 'inglind.jpg',
+  'love.jpg', 'richard.png', 'sketch-2.jpg', 'sketch.jpg',
+  'tedx.png', 'thanksgivingman.jpg', 'virus.png', 'wakingup.jpg',
+  'impaled.jpg', 'camera.jpg'
+];
+
+const processGrid = document.getElementById('processGrid') as HTMLElement;
+processGrid.innerHTML = processImages.map(file => `
+  <div class="process-grid-item">
+    <img src="${base}process/${file}" alt="" loading="lazy">
+  </div>
+`).join('');
 
 // ===== INIT =====
 renderGrid('all');
