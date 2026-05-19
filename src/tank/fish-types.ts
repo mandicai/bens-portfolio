@@ -306,7 +306,7 @@ export const FISH_TYPES: FishConfig[] = [
     minSpeed: 40,
     maxSpeed: 65,
     animationSpeed: 0.18,
-    spritesheet: new URL('../assets/fish/testfish/testfish.json', import.meta.url).href,
+    spritesheet: `${import.meta.env.BASE_URL}fish/testfish/testfish.json`,
   },
 
   // {
@@ -318,7 +318,7 @@ export const FISH_TYPES: FishConfig[] = [
   //   minSpeed: 48,
   //   maxSpeed: 75,
   //   animationSpeed: 0.2,
-  //   spritesheet: new URL('../assets/fish/chompy/chompy.json', import.meta.url).href,
+  //   spritesheet: `${import.meta.env.BASE_URL}fish/chompy/chompy.json`,
   // },
 
   {
@@ -329,7 +329,7 @@ export const FISH_TYPES: FishConfig[] = [
     maxSize: 32,
     minSpeed: 38,
     maxSpeed: 60,
-    sprite: new URL('../assets/fish/sprites/blue-tang.png', import.meta.url).href,
+    sprite: `${import.meta.env.BASE_URL}fish/sprites/blue-tang.png`,
   },
 
   {
@@ -340,7 +340,7 @@ export const FISH_TYPES: FishConfig[] = [
     maxSize: 44,
     minSpeed: 28,
     maxSpeed: 48,
-    sprite: new URL('../assets/fish/sprites/koi.png', import.meta.url).href,
+    sprite: `${import.meta.env.BASE_URL}fish/sprites/koi.png`,
   },
 
   {
@@ -351,7 +351,7 @@ export const FISH_TYPES: FishConfig[] = [
     maxSize: 20,
     minSpeed: 50,
     maxSpeed: 78,
-    sprite: new URL('../assets/fish/sprites/guppy.png', import.meta.url).href,
+    sprite: `${import.meta.env.BASE_URL}fish/sprites/guppy.png`,
   },
 
   {
@@ -362,6 +362,6 @@ export const FISH_TYPES: FishConfig[] = [
     maxSize: 18,
     minSpeed: 65,
     maxSpeed: 95,
-    sprite: new URL('../assets/fish/sprites/zebra-danio.png', import.meta.url).href,
+    sprite: `${import.meta.env.BASE_URL}fish/sprites/zebra-danio.png`,
   },
 ];
