@@ -7,16 +7,21 @@
 
 /* ===== VARIABLES ===== */
 :root {
+  --bg: #150337;
+  --text: #f3f3f3;
+  --muted: #cb8b99;
+  --border: #1a0442;
+  --sidebar-w: 300px;
+  --display: 'Rubik Glitch', cursive;
+  --serif: 'Rubik Bubbles', Georgia, serif;
+  --sans: 'Rubik Scribble', system-ui, -apple-system, sans-serif;
+  --ease: cubic-bezier(0.25, 0.0, 0.1, 1.0);
+}
+/* 
   --bg: #faf9f7;
   --text: #1c1b18;
   --muted: #8c8880;
-  --border: #e2dfd8;
-  --sidebar-w: 240px;
-  --display: 'Rubik Glitch', cursive;
-  --serif: 'Cormorant Garamond', Georgia, serif;
-  --sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --ease: cubic-bezier(0.25, 0.0, 0.1, 1.0);
-}
+  --border: #e2dfd8; */
 
 /* ===== BASE ===== */
 html {
@@ -67,17 +72,26 @@ button {
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 52px 40px;
+  padding: 40px 38px;
 }
 
 .sidebar-top {
   flex-shrink: 0;
 }
 
+.bio-pic {
+  display: block;
+  width: 125px;
+  height: 125px;
+  object-fit: cover;
+  margin-bottom: 16px;
+  clip-path: polygon(12% 0%, 100% 0%, 88% 100%, 0% 100%);
+}
+
 .logo {
   display: block;
   font-family: var(--display);
-  font-size: 28px;
+  font-size: 45px;
   font-weight: 400;
   letter-spacing: 0.01em;
   line-height: 1.1;
@@ -91,8 +105,8 @@ button {
 
 .logo-sub {
   margin-top: 8px;
-  font-size: 10px;
-  font-weight: 400;
+  font-size: 16px;
+  font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
@@ -108,7 +122,8 @@ button {
 
 .nav-item {
   display: inline-block;
-  font-size: 11px;
+  font-family: var(--serif);
+  font-size: 20px;
   font-weight: 400;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -130,8 +145,8 @@ button {
 }
 
 .social-link {
-  font-size: 10px;
-  font-weight: 400;
+  font-size: 16px;
+  font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
@@ -144,7 +159,8 @@ button {
 
 .copyright {
   margin-top: 10px;
-  font-size: 10px;
+  font-size: 16px;
+  font-weight: 700;
   color: var(--muted);
 }
 
@@ -171,6 +187,17 @@ button {
   to   { opacity: 1; transform: translateY(0); }
 }
 
+/* ===== PAGE BLURB ===== */
+.page-blurb {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--muted);
+  max-width: 560px;
+  margin-bottom: 36px;
+}
+
 /* ===== FILTERS ===== */
 .filters {
   display: flex;
@@ -181,7 +208,8 @@ button {
 }
 
 .filter {
-  font-size: 11px;
+  font-family: var(--serif);
+  font-size: 16px;
   font-weight: 400;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -226,6 +254,7 @@ button {
   width: 100%;
   height: 100%;
   transition: transform 0.65s var(--ease);
+  object-fit: cover;
 }
 
 .card:hover .card-thumb {
@@ -260,7 +289,7 @@ button {
 .card-overlay-title {
   font-family: var(--serif);
   font-size: 20px;
-  font-style: italic;
+  /* font-style: italic; */
   font-weight: 400;
   color: #faf9f7;
   line-height: 1.2;
@@ -268,7 +297,8 @@ button {
 
 .card-overlay-cat {
   margin-top: 4px;
-  font-size: 9px;
+  font-size: 16px;
+  font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: rgba(250, 249, 247, 0.65);
@@ -284,13 +314,14 @@ button {
 .card-name {
   font-family: var(--serif);
   font-size: 15px;
-  font-style: italic;
+  /* font-style: italic; */
   font-weight: 400;
   color: var(--text);
 }
 
 .card-tag {
-  font-size: 10px;
+  font-size: 16px;
+  font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
@@ -306,7 +337,7 @@ button {
 }
 
 .inner-title {
-  font-family: var(--display);
+  font-family: var(--serif);
   font-size: 52px;
   font-weight: 400;
   letter-spacing: 0.01em;
@@ -315,10 +346,10 @@ button {
 
 .inner-sub {
   margin-top: 14px;
-  font-family: var(--serif);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
   font-size: 16px;
-  font-style: italic;
-  font-weight: 300;
+  /* font-style: italic; */
+  font-weight: 400;
   color: var(--muted);
 }
 
@@ -356,7 +387,7 @@ button {
 }
 
 .process-desc h3 {
-  font-family: var(--display);
+  font-family: var(--serif);
   font-size: 20px;
   font-weight: 400;
   margin-bottom: 12px;
@@ -364,6 +395,7 @@ button {
 }
 
 .process-desc p {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
   font-size: 14px;
   line-height: 1.85;
   color: var(--muted);
@@ -378,10 +410,11 @@ button {
   max-width: 1000px;
 }
 
-.about-placeholder {
+.about-bio-pic {
   width: 100%;
   aspect-ratio: 3 / 4;
-  background: linear-gradient(145deg, #e4ddd6 0%, #c8b8a8 45%, #a89080 100%);
+  object-fit: cover;
+  clip-path: polygon(0% 0%, 88% 0%, 100% 100%, 12% 100%);
 }
 
 .about-text-col {
@@ -393,6 +426,7 @@ button {
 }
 
 .about-body p {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
   font-size: 15px;
   line-height: 1.85;
   color: var(--muted);
@@ -407,7 +441,8 @@ button {
 }
 
 .contact-link {
-  font-size: 11px;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 16px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text);
@@ -425,7 +460,8 @@ button {
 .back-btn {
   display: inline-block;
   margin-bottom: 48px;
-  font-size: 11px;
+  font-size: 16px;
+  font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
@@ -449,7 +485,7 @@ button {
 }
 
 .detail-title {
-  font-family: var(--display);
+  font-family: var(--serif);
   font-size: 56px;
   font-weight: 400;
   letter-spacing: 0.01em;
@@ -465,7 +501,8 @@ button {
 }
 
 .detail-meta-item {
-  font-size: 10px;
+  font-size: 20px;
+  font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
@@ -475,11 +512,11 @@ button {
 .detail-meta-item span {
   display: block;
   margin-top: 6px;
-  font-size: 13px;
+  font-size: 16px;
   letter-spacing: 0.01em;
   text-transform: none;
   color: var(--text);
-  font-family: var(--sans);
+  font-family: var(--serif);
   font-weight: 300;
 }
 
@@ -490,6 +527,7 @@ button {
 
 .detail-body p {
   font-size: 15px;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
   line-height: 1.85;
   color: var(--muted);
   margin-bottom: 14px;
@@ -558,7 +596,7 @@ button {
 /* ===== RESPONSIVE ===== */
 @media (max-width: 1024px) {
   :root { --sidebar-w: 200px; }
-  .sidebar-inner { padding: 44px 32px; }
+  .sidebar-inner { padding: 32px 20px; }
   .logo { font-size: 30px; }
   .page { padding: 48px 48px 72px; }
 }
@@ -608,7 +646,7 @@ button {
     gap: 40px;
   }
 
-  .about-placeholder { aspect-ratio: 4 / 3; }
+  .about-bio-pic { aspect-ratio: 4 / 3; }
 
   .process-item {
     grid-template-columns: 28px 1fr;
@@ -659,8 +697,8 @@ button {
 }
 
 .writing-title {
-  font-family: var(--display);
-  font-size: 22px;
+  font-family: var(--serif);
+  font-size: 20px;
   font-weight: 400;
   line-height: 1.2;
   color: var(--text);
@@ -679,19 +717,21 @@ button {
 }
 
 .writing-type-badge {
-  font-size: 10px;
+  font-size: 16px;
+  font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
 .writing-year {
-  font-size: 12px;
+  font-size: 16px;
+  font-weight: 700;
   color: var(--muted);
-  font-weight: 300;
 }
 
 .writing-excerpt {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
   font-size: 14px;
   line-height: 1.75;
   color: var(--muted);
@@ -700,10 +740,11 @@ button {
 }
 
 .writing-cta {
-  font-size: 11px;
+  font-family: var(--serif);
+  font-size: 16px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--text);
   opacity: 0;
   transition: opacity 0.2s;
 }
@@ -725,6 +766,7 @@ button {
 }
 
 .writing-body p {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
   font-size: 15px;
   line-height: 1.9;
   color: var(--muted);
@@ -732,7 +774,7 @@ button {
 }
 
 .writing-body h3 {
-  font-family: var(--display);
+  font-family: var(--serif);
   font-size: 18px;
   font-weight: 400;
   color: var(--text);
@@ -743,7 +785,7 @@ button {
 /* Script formatting */
 .script-scene {
   font-size: 11px !important;
-  font-family: var(--sans) !important;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text) !important;
@@ -754,7 +796,7 @@ button {
 .script-char {
   text-align: center;
   font-size: 13px !important;
-  font-family: var(--sans) !important;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
   font-weight: 500 !important;
   color: var(--text) !important;
   margin-top: 20px !important;
@@ -807,6 +849,7 @@ button {
 }
 
 .panel-caption {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
   font-size: 11px;
   line-height: 1.5;
   color: var(--muted);

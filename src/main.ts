@@ -6,6 +6,7 @@ interface Project {
   year: number;
   description: string;
   detail: string;
+  video?: string;
   img?: string;
   gallery?: string[];
   gradient: string;
@@ -33,158 +34,397 @@ interface Writing {
 type Page = 'visual' | 'writing' | 'process' | 'about' | 'fishtank' | 'detail';
 
 // ===== PROJECT DATA =====
-const CDN = 'https://images.squarespace-cdn.com/content/v1/63319e414f150d1e4dec908b';
-
 const projects: Project[] = [
   {
-    id: 'george',
-    title: 'George',
+    id: 'brain-ca-explainer-1',
+    title: 'Brain-CA Explainer',
     category: 'animation',
-    year: 2024,
-    description: '2D character animation. Illustrated and animated in Adobe After Effects.',
-    detail: 'A looping character study — George doing what George does. Built frame by frame in After Effects with character rigs for the walk cycle and expressions.',
-    img: `${CDN}/6c54a8a5-89c6-465f-b6e5-48d3464195da/full+george2.gif`,
+    year: 2025,
+    description: 'Description here.',
+    detail: 'Details here.',
+    video: '/materials/brain-ca-explainer-1.mov',
     gradient: 'linear-gradient(145deg, #c8d8e8 0%, #5878a8 100%)',
-    size: 'full',
-    tools: ['After Effects', 'Character Animation', '2D'],
-  },
-  {
-    id: 'lady-drink',
-    title: 'Lady Drink',
-    category: 'illustration',
-    year: 2024,
-    description: 'Character illustration. Procreate.',
-    detail: 'A character study in color and gesture — the particular posture of someone who has earned their drink.',
-    img: `${CDN}/41bfdd21-f417-48c3-b118-d83c2254ef0e/ladydrink.png`,
-    gradient: 'linear-gradient(145deg, #e8d0c0 0%, #c09070 100%)',
     size: 'half',
-    tools: ['Procreate', 'Character Illustration'],
+    tools: ['Tools used to make this here.'],
   },
   {
-    id: 'purple-sleep',
-    title: 'Purple Sleep',
-    category: 'illustration',
-    year: 2024,
-    description: 'Figure illustration. Procreate.',
-    detail: 'A resting figure in purple tones. Part of an ongoing series of mood studies exploring rest and stillness.',
-    img: `${CDN}/902da087-fe84-441d-86ae-0333b6565ad6/purplesleep.png`,
-    gradient: 'linear-gradient(145deg, #d0c0e8 0%, #8060a8 100%)',
-    size: 'half',
-    tools: ['Procreate', 'Figure Drawing'],
-  },
-  {
-    id: 'gene-records',
-    title: 'Gene Records',
-    category: 'illustration',
-    year: 2023,
-    description: 'Album cover and merchandise design for Gene Records.',
-    detail: 'A full visual identity for a music project — album artwork, socks, sunglasses, and record sleeves. Illustrated in Procreate, finished in Illustrator.',
-    img: `${CDN}/e95292e7-3368-4450-bf43-178a2785cee7/genecover.jpg`,
-    gallery: [
-      `${CDN}/1afb3c0d-8b28-4862-bf82-a4158768a5c3/genesocks.jpg`,
-      `${CDN}/d6c54e02-4862-493c-bcc7-c2fc92fc7032/genesunnies.jpg`,
-      `${CDN}/687153a0-615f-418d-9d3c-e1f008df581e/generecords.jpg`,
-    ],
-    gradient: 'linear-gradient(145deg, #f0e0c0 0%, #c8a060 100%)',
-    size: 'full',
-    tools: ['Procreate', 'Illustrator', 'Merch Design'],
-  },
-  {
-    id: 'runners-high',
-    title: "Runner's High",
-    category: 'illustration',
-    year: 2024,
-    description: 'Figure in motion. Procreate.',
-    detail: 'Capturing that particular state of euphoria mid-run — the moment when effort tips into something else entirely.',
-    img: `${CDN}/6e7c248b-74ca-483e-b4e8-67bded58f8b2/runnershigh.png`,
-    gradient: 'linear-gradient(145deg, #c8e0d0 0%, #60a870 100%)',
-    size: 'half',
-    tools: ['Procreate', 'Figure Illustration'],
-  },
-  {
-    id: 'right-guy',
-    title: 'Right Guy',
+    id: 'brain-ca-explainer-2',
+    title: 'Brain-CA Explainer Pt. 2',
     category: 'animation',
-    year: 2024,
-    description: 'Character animation closeup. After Effects.',
-    detail: 'A facial closeup animation study — expressions, blinking, the small movements that make a character feel inhabited rather than performed.',
-    img: `${CDN}/89b4c552-baf1-4eb3-83c5-9462f043b44b/rightguy_closeup+5.gif`,
+    year: 2025,
+    description: 'Description here.',
+    detail: 'Details here.',
+    video: '/materials/brain-ca-explainer-2.mov',
     gradient: 'linear-gradient(145deg, #d0d8e8 0%, #6878b0 100%)',
     size: 'half',
-    tools: ['After Effects', 'Character Animation'],
+    tools: ['Tools used to make this here.'],
+  },
+  {
+    id: 'brain-ca-explainer-3',
+    title: 'Brain-CA Explainer Pt. 3',
+    category: 'animation',
+    year: 2025,
+    description: 'Description here.',
+    detail: 'Details here.',
+    video: '/materials/brain-ca-explainer-3.mov',
+    gradient: 'linear-gradient(145deg, #d0d8e8 0%, #6878b0 100%)',
+    size: 'half',
+    tools: ['Tools used to make this here.'],
+  },
+  {
+    id: 'apple-box',
+    title: 'Apple Box',
+    category: 'animation',
+    year: 2025,
+    description: 'Description here.',
+    detail: 'Details here.',
+    video: '/materials/apple-box.mp4',
+    gradient: 'linear-gradient(145deg, #e8dcc8 0%, #b89860 100%)',
+    size: 'half',
+    tools: ['Tools used to make this here.'],
+  },
+  {
+    id: 'head-split',
+    title: 'Head Split',
+    category: 'animation',
+    year: 2025,
+    description: 'Description here.',
+    detail: 'Details here.',
+    video: '/materials/head-split.mp4',
+    gradient: 'linear-gradient(145deg, #e8c8c8 0%, #b06060 100%)',
+    size: 'half',
+    tools: ['Tools used to make this here.'],
+  },
+  {
+    id: 'wine',
+    title: 'Wine',
+    category: 'animation',
+    year: 2025,
+    description: 'Description here.',
+    detail: 'Details here.',
+    video: '/materials/wine.mp4',
+    gradient: 'linear-gradient(145deg, #e8c8d8 0%, #a05878 100%)',
+    size: 'half',
+    tools: ['Tools used to make this here.'],
+  },
+  {
+    id: 'lady',
+    title: 'Lady',
+    category: 'animation',
+    year: 2025,
+    description: 'Description here.',
+    detail: 'Details here.',
+    img: '/materials/lady.gif',
+    gradient: 'linear-gradient(145deg, #e8d0c0 0%, #c09070 100%)',
+    size: 'half',
+    tools: ['Tools used to make this here.'],
+  },
+  {
+    id: 'dream',
+    title: 'Dream',
+    category: 'animation',
+    year: 2025,
+    description: 'Description here.',
+    detail: 'Details here.',
+    video: '/materials/dream.mp4',
+    gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
+    size: 'half',
+    tools: ['Tools used to make this here.'],
+  },
+  {
+    id: 'piss-guys',
+    title: 'Piss Guys',
+    category: 'illustration',
+    year: 2025,
+    description: 'Description here.',
+    detail: 'Details here.',
+    img: '/materials/pissguys.png',
+    gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
+    size: 'half',
+    tools: ['Tools used to make this here.'],
+  },
+  {
+    id: 'henry',
+    title: 'Henry the Knifethrower',
+    category: 'illustration',
+    year: 2025,
+    description: 'Description here.',
+    detail: 'Details here.',
+    img: '/materials/henry.jpg',
+    gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
+    size: 'half',
+    tools: ['Tools used to make this here.'],
+  },
+  {
+    id: 'judgement',
+    title: 'Judgement',
+    category: 'illustration',
+    year: 2025,
+    description: 'Description here.',
+    detail: 'Details here.',
+    img: '/materials/judgement.png',
+    gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
+    size: 'half',
+    tools: ['Tools used to make this here.'],
+  },
+  {
+    id: 'class-1',
+    title: 'Class',
+    category: 'illustration',
+    year: 2025,
+    description: 'Description here.',
+    detail: 'Details here.',
+    img: '/materials/class.jpg',
+    gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
+    size: 'half',
+    tools: ['Tools used to make this here.'],
+  },
+  // {
+  //   id: 'class-2',
+  //   title: 'Class Pt. 2',
+  //   category: 'illustration',
+  //   year: 2025,
+  //   description: 'Description here.',
+  //   detail: 'Details here.',
+  //   img: '/materials/class-2.png',
+  //   gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
+  //   size: 'half',
+  //   tools: ['Tools used to make this here.'],
+  // },
+  {
+    id: 'toiletries',
+    title: 'Toiletries',
+    category: 'illustration',
+    year: 2025,
+    description: 'Description here.',
+    detail: 'Details here.',
+    img: '/materials/toiletries.png',
+    gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
+    size: 'half',
+    tools: ['Tools used to make this here.'],
+  },
+  {
+    id: 'heartzilla',
+    title: 'Heartzilla',
+    category: 'illustration',
+    year: 2025,
+    description: 'Description here.',
+    detail: 'Details here.',
+    img: '/materials/heartzilla.png',
+    gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
+    size: 'half',
+    tools: ['Tools used to make this here.'],
+  },
+  {
+    id: 'murderman',
+    title: 'Murderman',
+    category: 'illustration',
+    year: 2025,
+    description: 'Description here.',
+    detail: 'Details here.',
+    img: '/materials/murderman.png',
+    gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
+    size: 'half',
+    tools: ['Tools used to make this here.'],
   },
   {
     id: 'saw-the-light',
     title: 'Saw the Light',
     category: 'illustration',
-    year: 2023,
-    description: 'Character illustration. Procreate.',
-    detail: 'A character in the moment of realization — whatever that realization might be is left to the viewer.',
-    img: `${CDN}/9458d662-cca9-4737-a709-79050bc0504b/sawthelight.png`,
-    gradient: 'linear-gradient(145deg, #f8e8b0 0%, #d0a820 100%)',
+    year: 2025,
+    description: 'Description here.',
+    detail: 'Details here.',
+    img: '/materials/sawthelight.png',
+    gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
     size: 'half',
-    tools: ['Procreate', 'Character Illustration'],
+    tools: ['Tools used to make this here.'],
   },
   {
-    id: 'murder-man',
-    title: 'Murder Man',
+    id: 'lady-drink',
+    title: 'Lady Drink',
     category: 'illustration',
-    year: 2023,
-    description: 'Character design. Procreate.',
-    detail: 'A stylized character study — the kind of figure who shows up unexpectedly and changes the plot.',
-    img: `${CDN}/c62efd9f-0068-40e9-a5c9-0e152154f2be/murderman.png`,
-    gradient: 'linear-gradient(145deg, #e0c8c8 0%, #a05050 100%)',
+    year: 2025,
+    description: 'Description here.',
+    detail: 'Details here.',
+    img: '/materials/ladydrink.png',
+    gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
     size: 'half',
-    tools: ['Procreate', 'Character Design'],
+    tools: ['Tools used to make this here.'],
   },
   {
-    id: 'bad-eggs',
-    title: 'Bad Eggs',
-    category: 'animation',
-    year: 2023,
-    description: '3rd place finalist in Ohio University\'s 48 Hour Shootout (30+ entries). Writer, director, actor.',
-    detail: 'Made in 48 hours with a small crew and a very specific premise. Third place out of 30+ entries. Playing the lead was not the original plan.',
-    img: `${CDN}/1673385432930-JE6A7ALPY79MLVF1HX32/filmstill.png`,
-    gradient: 'linear-gradient(145deg, #e0d8c8 0%, #988058 100%)',
-    size: 'half',
-    tools: ['Film', 'Direction', '48hr Competition'],
-  },
-  {
-    id: 'skyline',
-    title: 'Skyline',
-    category: 'motion',
-    year: 2023,
-    description: 'Logo design series. Adobe Illustrator.',
-    detail: 'A set of skyline-based logo concepts — each city reduced to its most iconic silhouette and made usable as a mark.',
-    img: `${CDN}/3150b3dc-75c9-46d4-a467-a8ef83c379af/skylinelogos.png`,
-    gradient: 'linear-gradient(145deg, #d0d8e0 0%, #6888a0 100%)',
-    size: 'half',
-    tools: ['Illustrator', 'Logo Design'],
-  },
-  {
-    id: 'carmans-classic',
-    title: "Carman's Classic",
-    category: 'motion',
-    year: 2022,
-    description: 'Brand identity and logo design. Adobe Illustrator.',
-    detail: 'A logo and visual identity built to feel timeless — the kind of mark that looks like it has always existed.',
-    img: `${CDN}/48d0ec8f-e22f-450b-bc56-d2bc588a7c4e/carmansclassic.png`,
-    gradient: 'linear-gradient(145deg, #e8e0d0 0%, #b0a078 100%)',
-    size: 'half',
-    tools: ['Illustrator', 'Brand Identity'],
-  },
-  {
-    id: 'girl-face',
-    title: 'Girl Face',
+    id: 'ben-jerry',
+    title: 'Ben and Jerry',
     category: 'illustration',
-    year: 2024,
-    description: 'Portrait illustration. Procreate.',
-    detail: 'A portrait study focused on light, structure, and the way a face carries a mood without needing to perform it.',
-    img: `${CDN}/8bf13085-382d-4c91-bfbf-688c1a8cf422/girlface.png`,
-    gradient: 'linear-gradient(145deg, #f0d8c8 0%, #c8a090 100%)',
+    year: 2025,
+    description: 'Description here.',
+    detail: 'Details here.',
+    img: '/materials/ben-jerry.png',
+    gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
     size: 'half',
-    tools: ['Procreate', 'Portrait Illustration'],
+    tools: ['Tools used to make this here.'],
   },
+  {
+    id: 'john',
+    title: 'John',
+    category: 'illustration',
+    year: 2025,
+    description: 'Description here.',
+    detail: 'Details here.',
+    img: '/materials/john.jpg',
+    gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
+    size: 'half',
+    tools: ['Tools used to make this here.'],
+  },
+  {
+    id: 'purplesleep',
+    title: 'Purple Sleep',
+    category: 'illustration',
+    year: 2025,
+    description: 'Description here.',
+    detail: 'Details here.',
+    img: '/materials/purplesleep.png',
+    gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
+    size: 'half',
+    tools: ['Tools used to make this here.'],
+  },
+  {
+    id: 'hannah',
+    title: 'Hannah',
+    category: 'illustration',
+    year: 2025,
+    description: 'Description here.',
+    detail: 'Details here.',
+    img: '/materials/hannah.png',
+    gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
+    size: 'half',
+    tools: ['Tools used to make this here.'],
+  },
+  // Commented-out CDN projects removed — use local /materials/ files above
+  // {
+  //   id: 'lady-drink',
+  //   title: 'Lady Drink',
+  //   category: 'illustration',
+  //   year: 2024,
+  //   description: 'Character illustration. Procreate.',
+  //   detail: 'A character study in color and gesture — the particular posture of someone who has earned their drink.',
+  //   img: `${CDN}/41bfdd21-f417-48c3-b118-d83c2254ef0e/ladydrink.png`,
+  //   gradient: 'linear-gradient(145deg, #e8d0c0 0%, #c09070 100%)',
+  //   size: 'half',
+  //   tools: ['Procreate', 'Character Illustration'],
+  // },
+  // {
+  //   id: 'purple-sleep',
+  //   title: 'Purple Sleep',
+  //   category: 'illustration',
+  //   year: 2024,
+  //   description: 'Figure illustration. Procreate.',
+  //   detail: 'A resting figure in purple tones. Part of an ongoing series of mood studies exploring rest and stillness.',
+  //   img: `${CDN}/902da087-fe84-441d-86ae-0333b6565ad6/purplesleep.png`,
+  //   gradient: 'linear-gradient(145deg, #d0c0e8 0%, #8060a8 100%)',
+  //   size: 'half',
+  //   tools: ['Procreate', 'Figure Drawing'],
+  // },
+  // {
+  //   id: 'gene-records',
+  //   title: 'Gene Records',
+  //   category: 'illustration',
+  //   year: 2023,
+  //   description: 'Album cover and merchandise design for Gene Records.',
+  //   detail: 'A full visual identity for a music project — album artwork, socks, sunglasses, and record sleeves. Illustrated in Procreate, finished in Illustrator.',
+  //   img: `${CDN}/e95292e7-3368-4450-bf43-178a2785cee7/genecover.jpg`,
+  //   gallery: [
+  //     `${CDN}/1afb3c0d-8b28-4862-bf82-a4158768a5c3/genesocks.jpg`,
+  //     `${CDN}/d6c54e02-4862-493c-bcc7-c2fc92fc7032/genesunnies.jpg`,
+  //     `${CDN}/687153a0-615f-418d-9d3c-e1f008df581e/generecords.jpg`,
+  //   ],
+  //   gradient: 'linear-gradient(145deg, #f0e0c0 0%, #c8a060 100%)',
+  //   size: 'full',
+  //   tools: ['Procreate', 'Illustrator', 'Merch Design'],
+  // },
+  // {
+  //   id: 'runners-high',
+  //   title: "Runner's High",
+  //   category: 'illustration',
+  //   year: 2024,
+  //   description: 'Figure in motion. Procreate.',
+  //   detail: 'Capturing that particular state of euphoria mid-run — the moment when effort tips into something else entirely.',
+  //   img: `${CDN}/6e7c248b-74ca-483e-b4e8-67bded58f8b2/runnershigh.png`,
+  //   gradient: 'linear-gradient(145deg, #c8e0d0 0%, #60a870 100%)',
+  //   size: 'half',
+  //   tools: ['Procreate', 'Figure Illustration'],
+  // },
+  // {
+  //   id: 'saw-the-light',
+  //   title: 'Saw the Light',
+  //   category: 'illustration',
+  //   year: 2023,
+  //   description: 'Character illustration. Procreate.',
+  //   detail: 'A character in the moment of realization — whatever that realization might be is left to the viewer.',
+  //   img: `${CDN}/9458d662-cca9-4737-a709-79050bc0504b/sawthelight.png`,
+  //   gradient: 'linear-gradient(145deg, #f8e8b0 0%, #d0a820 100%)',
+  //   size: 'half',
+  //   tools: ['Procreate', 'Character Illustration'],
+  // },
+  // {
+  //   id: 'murder-man',
+  //   title: 'Murder Man',
+  //   category: 'illustration',
+  //   year: 2023,
+  //   description: 'Character design. Procreate.',
+  //   detail: 'A stylized character study — the kind of figure who shows up unexpectedly and changes the plot.',
+  //   img: `${CDN}/c62efd9f-0068-40e9-a5c9-0e152154f2be/murderman.png`,
+  //   gradient: 'linear-gradient(145deg, #e0c8c8 0%, #a05050 100%)',
+  //   size: 'half',
+  //   tools: ['Procreate', 'Character Design'],
+  // },
+  // {
+  //   id: 'bad-eggs',
+  //   title: 'Bad Eggs',
+  //   category: 'animation',
+  //   year: 2023,
+  //   description: '3rd place finalist in Ohio University\'s 48 Hour Shootout (30+ entries). Writer, director, actor.',
+  //   detail: 'Made in 48 hours with a small crew and a very specific premise. Third place out of 30+ entries. Playing the lead was not the original plan.',
+  //   img: `${CDN}/1673385432930-JE6A7ALPY79MLVF1HX32/filmstill.png`,
+  //   gradient: 'linear-gradient(145deg, #e0d8c8 0%, #988058 100%)',
+  //   size: 'half',
+  //   tools: ['Film', 'Direction', '48hr Competition'],
+  // },
+  // {
+  //   id: 'skyline',
+  //   title: 'Skyline',
+  //   category: 'motion',
+  //   year: 2023,
+  //   description: 'Logo design series. Adobe Illustrator.',
+  //   detail: 'A set of skyline-based logo concepts — each city reduced to its most iconic silhouette and made usable as a mark.',
+  //   img: `${CDN}/3150b3dc-75c9-46d4-a467-a8ef83c379af/skylinelogos.png`,
+  //   gradient: 'linear-gradient(145deg, #d0d8e0 0%, #6888a0 100%)',
+  //   size: 'half',
+  //   tools: ['Illustrator', 'Logo Design'],
+  // },
+  // {
+  //   id: 'carmans-classic',
+  //   title: "Carman's Classic",
+  //   category: 'motion',
+  //   year: 2022,
+  //   description: 'Brand identity and logo design. Adobe Illustrator.',
+  //   detail: 'A logo and visual identity built to feel timeless — the kind of mark that looks like it has always existed.',
+  //   img: `${CDN}/48d0ec8f-e22f-450b-bc56-d2bc588a7c4e/carmansclassic.png`,
+  //   gradient: 'linear-gradient(145deg, #e8e0d0 0%, #b0a078 100%)',
+  //   size: 'half',
+  //   tools: ['Illustrator', 'Brand Identity'],
+  // },
+  // {
+  //   id: 'girl-face',
+  //   title: 'Girl Face',
+  //   category: 'illustration',
+  //   year: 2024,
+  //   description: 'Portrait illustration. Procreate.',
+  //   detail: 'A portrait study focused on light, structure, and the way a face carries a mood without needing to perform it.',
+  //   img: `${CDN}/8bf13085-382d-4c91-bfbf-688c1a8cf422/girlface.png`,
+  //   gradient: 'linear-gradient(145deg, #f0d8c8 0%, #c8a090 100%)',
+  //   size: 'half',
+  //   tools: ['Procreate', 'Portrait Illustration'],
+  // },
 ];
 
 // ===== WRITING DATA =====
@@ -305,17 +545,17 @@ async function initTank(): Promise<void> {
 }
 
 // ===== ELEMENTS =====
-const grid              = document.getElementById('grid') as HTMLElement;
-const filterBtns        = document.querySelectorAll<HTMLButtonElement>('#filters .filter');
+const grid = document.getElementById('grid') as HTMLElement;
+const filterBtns = document.querySelectorAll<HTMLButtonElement>('#filters .filter');
 const writingFilterBtns = document.querySelectorAll<HTMLButtonElement>('#writingFilters .filter');
-const writingList       = document.getElementById('writingList') as HTMLElement;
-const navItems          = document.querySelectorAll<HTMLAnchorElement>('.nav-item');
-const logoEl            = document.querySelector<HTMLAnchorElement>('.logo');
-const menuToggle        = document.getElementById('menuToggle') as HTMLButtonElement;
-const sidebar           = document.getElementById('sidebar') as HTMLElement;
-const sidebarOverlay    = document.getElementById('sidebarOverlay') as HTMLElement;
-const backBtn           = document.getElementById('backBtn') as HTMLButtonElement;
-const detailWrap        = document.getElementById('detailWrap') as HTMLElement;
+const writingList = document.getElementById('writingList') as HTMLElement;
+const navItems = document.querySelectorAll<HTMLAnchorElement>('.nav-item');
+const logoEl = document.querySelector<HTMLAnchorElement>('.logo');
+const menuToggle = document.getElementById('menuToggle') as HTMLButtonElement;
+const sidebar = document.getElementById('sidebar') as HTMLElement;
+const sidebarOverlay = document.getElementById('sidebarOverlay') as HTMLElement;
+const backBtn = document.getElementById('backBtn') as HTMLButtonElement;
+const detailWrap = document.getElementById('detailWrap') as HTMLElement;
 
 // ===== PAGE NAVIGATION =====
 function showPage(page: Page): void {
@@ -359,11 +599,15 @@ function writingTypeLabel(type: WritingType): string {
   return map[type];
 }
 
-// ===== THUMBNAIL HELPER =====
-function thumbHTML(img: string | undefined, gradient: string, cls: string, alt: string): string {
-  return img
-    ? `<img class="${cls}" src="${img}" alt="${alt}" loading="lazy">`
-    : `<div class="${cls}" style="background: ${gradient}"></div>`;
+// ===== MEDIA HELPER =====
+function mediaHTML(video: string | undefined, img: string | undefined, gradient: string, cls: string, alt: string): string {
+  if (video) return `<video class="${cls}" src="${video}" autoplay muted loop playsinline></video>`;
+  if (img) return `<img class="${cls}" src="${img}" alt="${alt}" loading="lazy">`;
+  return `<div class="${cls}" style="background: ${gradient}"></div>`;
+}
+
+function isVideo(src: string): boolean {
+  return /\.(mp4|mov|webm)$/i.test(src);
 }
 
 // ===== RENDER PROJECT GRID =====
@@ -380,7 +624,7 @@ function renderGrid(filter: string): void {
       style="animation-delay: ${i * 55}ms"
     >
       <div class="card-visual">
-        ${thumbHTML(p.img, p.gradient, 'card-thumb', p.title)}
+        ${mediaHTML(p.video, p.img, p.gradient, 'card-thumb', p.title)}
         <div class="card-overlay">
           <div class="card-overlay-text">
             <div class="card-overlay-title">${p.title}</div>
@@ -448,7 +692,10 @@ function openProjectDetail(id: string): void {
     ? `<div class="detail-gallery">
         ${p.gallery.map(src => `
           <div class="detail-gallery-item">
-            <img class="detail-gallery-thumb" src="${src}" alt="" loading="lazy">
+            ${isVideo(src)
+        ? `<video class="detail-gallery-thumb" src="${src}" autoplay muted loop playsinline></video>`
+        : `<img class="detail-gallery-thumb" src="${src}" alt="" loading="lazy">`
+      }
           </div>
         `).join('')}
       </div>`
@@ -456,7 +703,7 @@ function openProjectDetail(id: string): void {
 
   detailWrap.innerHTML = `
     <div class="detail-hero">
-      ${thumbHTML(p.img, p.gradient, 'detail-hero-thumb', p.title)}
+      ${mediaHTML(p.video, p.img, p.gradient, 'detail-hero-thumb', p.title)}
     </div>
     <h1 class="detail-title">${p.title}</h1>
     <div class="detail-meta">

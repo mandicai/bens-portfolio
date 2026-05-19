@@ -7,7 +7,7 @@
     <title>Ben — Animation &amp; Motion Design</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Rubik+Glitch&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Rubik+Glitch&family=Rubik+Scribble&family=Rubik+80s+Fade&family=Rubik+Bubbles&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/src/style.css">
   </head>
   <body>
@@ -17,21 +17,23 @@
       <aside class="sidebar" id="sidebar">
         <div class="sidebar-inner">
           <div class="sidebar-top">
+            <img class="bio-pic" src="/materials/workin.jpg" alt="Ben Felix">
             <a class="logo" data-page="visual" href="#">Ben Felix</a>
-            <p class="logo-sub">Writing &middot; Animation &middot; Motion &middot; Illustration</p>
+            <p class="logo-sub">Animator &middot; Writer &middot; Illustrator</p>
           </div>
 
           <nav class="main-nav">
-            <a class="nav-item" data-page="writing" href="#">Writing</a>
             <a class="nav-item active" data-page="visual" href="#">Visual Work</a>
+            <a class="nav-item" data-page="writing" href="#">Writing</a>
             <a class="nav-item" data-page="process" href="#">Process</a>
             <a class="nav-item" data-page="about" href="#">About</a>
             <a class="nav-item" data-page="fishtank" href="#">Fishtank</a>
           </nav>
 
           <div class="sidebar-bottom">
+            <!-- <a class="contact-link" href="mailto:benjaminpfelix@gmail.com">benjaminpfelix@gmail.com</a> -->
             <a class="social-link" href="https://www.instagram.com/beefhelix/" target="_blank" rel="noopener">Instagram</a>
-            <a class="social-link" href="#" target="_blank" rel="noopener">Vimeo</a>
+            <!-- <a class="social-link" href="#" target="_blank" rel="noopener">Vimeo</a> -->
             <p class="copyright">&copy; 2026</p>
           </div>
         </div>
@@ -51,6 +53,7 @@
 
         <!-- Work page -->
         <div class="page" id="page-visual">
+          <p class="page-blurb">Blurb here about the things you like to draw.</p>
           <div class="filters" id="filters">
             <button class="filter active" data-filter="all">All</button>
             <button class="filter" data-filter="animation">Animation</button>
@@ -106,7 +109,7 @@
         <div class="page hidden" id="page-about">
           <div class="about-layout">
             <div class="about-img-col">
-              <div class="about-placeholder"></div>
+              <img class="about-bio-pic" src="/materials/workin.jpg" alt="Ben Felix">
             </div>
             <div class="about-text-col">
               <h1 class="inner-title">About</h1>
@@ -115,9 +118,9 @@
                 <p>My practice spans character animation, kinetic typography, brand motion, and illustrated narratives. I'm drawn to work with a distinct visual voice &mdash; something considered, a little strange, and entirely alive.</p>
                 <p>Past clients include [Client A], [Client B], and [Client C]. Currently available for select freelance projects.</p>
                 <div class="about-links">
-                  <a class="contact-link" href="mailto:hello@ben.com">hello@ben.com</a>
-                  <a class="contact-link" href="#" target="_blank" rel="noopener">Instagram</a>
-                  <a class="contact-link" href="#" target="_blank" rel="noopener">Vimeo</a>
+                  <a class="contact-link" href="mailto:benjaminpfelix@gmail.com">benjaminpfelix@gmail.com</a>
+                  <a class="contact-link" href="https://www.instagram.com/beefhelix/" target="_blank" rel="noopener">Instagram</a>
+                  <!-- <a class="contact-link" href="#" target="_blank" rel="noopener">Vimeo</a> -->
                 </div>
               </div>
             </div>
@@ -126,6 +129,7 @@
 
         <!-- Writing page -->
         <div class="page hidden" id="page-writing">
+          <p class="page-blurb">Blurb here about the things you like to write about.</p>
           <div class="filters" id="writingFilters">
             <button class="filter active" data-filter="all">All</button>
             <button class="filter" data-filter="script">Script</button>
@@ -137,9 +141,9 @@
         </div>
 
         <!-- Fishtank page -->
-        <div class="page hidden" id="page-fishtank">
+        <!-- <div class="page hidden" id="page-fishtank">
           <div class="tank-wrap" id="tank-canvas-wrap"></div>
-        </div>
+        </div> -->
 
         <!-- Project detail page -->
         <div class="page hidden" id="page-detail">
