@@ -53,6 +53,7 @@ export class FishTank {
   private seaweeds: Seaweed[] = [];
   private time = 0;
   private paused = false;
+  private resizeRAF: number | null = null;
 
   private constructor(root: HTMLElement) {
     this.root = root;
@@ -71,7 +72,7 @@ export class FishTank {
 
   private async init(): Promise<void> {
     await this.app.init({
-      background: 0x0b1020,
+      background: 0x150337,
       antialias: true,
       resolution: Math.min(window.devicePixelRatio || 1, 2),
       autoDensity: true,
@@ -108,15 +109,20 @@ export class FishTank {
 
   destroy(): void {
     this.resizeObserver?.disconnect();
-    window.removeEventListener('resize', this.onResize);
+    if (this.resizeRAF !== null) cancelAnimationFrame(this.resizeRAF);
     this.app.destroy(true);
     this.root.innerHTML = '';
   }
 
   private setupResize(): void {
-    this.resizeObserver = new ResizeObserver(() => this.onResize());
+    this.resizeObserver = new ResizeObserver(() => {
+      if (this.resizeRAF !== null) cancelAnimationFrame(this.resizeRAF);
+      this.resizeRAF = requestAnimationFrame(() => {
+        this.resizeRAF = null;
+        this.onResize();
+      });
+    });
     this.resizeObserver.observe(this.root);
-    window.addEventListener('resize', this.onResize);
   }
 
   private onResize = (): void => {
@@ -146,11 +152,11 @@ export class FishTank {
 
     // outer glass frame
     this.bgGfx.roundRect(om, om, w - om * 2, h - om * 2, 22);
-    this.bgGfx.fill({ color: 0x0f1a33, alpha: 1 });
+    this.bgGfx.fill({ color: 0x070113, alpha: 1 });
 
     // water body
     this.bgGfx.roundRect(im, im, w - im * 2, h - im * 2, 16);
-    this.bgGfx.fill({ color: 0x0d2248, alpha: 1 });
+    this.bgGfx.fill({ color: 0x00b5d1, alpha: 1 });
 
     // top shimmer (light refraction)
     this.bgGfx.roundRect(im, im, w - im * 2, 52, 16);
@@ -158,7 +164,7 @@ export class FishTank {
 
     // sandy bottom
     this.bgGfx.roundRect(im, h - 78, w - im * 2, 42, 12);
-    this.bgGfx.fill({ color: 0x28364e, alpha: 0.75 });
+    this.bgGfx.fill({ color: 0x747373, alpha: 0.75 });
 
     // gravel pebbles
     const pebbleXs = [0.1, 0.22, 0.35, 0.47, 0.58, 0.7, 0.82, 0.91];

@@ -430,16 +430,16 @@ let currentWritingFilter = 'all';
 let previousPage: Page = 'visual';
 
 // ===== FISHTANK (lazy init) =====
-interface TankHandle { pause(): void; resume(): void; }
+interface TankHandle { pause(): void; resume(): void; destroy(): void; }
 let tankInstance: TankHandle | null = null;
 let tankInitializing = false;
 
 async function initTank(): Promise<void> {
   if (tankInstance || tankInitializing) return;
   tankInitializing = true;
-  const tankEl = document.getElementById('tank-canvas-wrap') as HTMLElement;
   const { FishTank } = await import('./tank/FishTank');
-  tankInstance = await FishTank.create(tankEl);
+  if (!tankInitializing) return; // navigated away while loading
+  tankInstance = await FishTank.create(tankWrap);
   tankInitializing = false;
 }
 
@@ -469,21 +469,25 @@ function showPage(page: Page): void {
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
+const tankWrap = document.getElementById('tank-canvas-wrap') as HTMLElement;
+
 function navigateTo(page: Page): void {
   if (page !== 'detail') {
-    // Pause tank when leaving fishtank
-    if (previousPage === 'fishtank' && tankInstance) tankInstance.pause();
+    if (previousPage === 'fishtank') {
+      if (tankInstance) {
+        tankInstance.destroy();
+        tankInstance = null;
+      }
+      tankInitializing = false;
+      tankWrap.innerHTML = '';
+    }
     previousPage = page;
   }
   showPage(page);
   closeSidebar();
 
   if (page === 'fishtank') {
-    if (tankInstance) {
-      tankInstance.resume();
-    } else {
-      initTank();
-    }
+    initTank();
   }
 }
 
