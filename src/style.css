@@ -600,11 +600,13 @@ button {
   background: rgba(28, 27, 24, 0.25);
   z-index: 90;
   opacity: 0;
+  pointer-events: none;
   transition: opacity 0.3s;
 }
 
 .sidebar-overlay.visible {
   opacity: 1;
+  pointer-events: auto;
 }
 
 /* ===== RESPONSIVE ===== */
