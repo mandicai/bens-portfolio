@@ -152,7 +152,7 @@ export class FishTank {
 
     // outer glass frame
     this.bgGfx.roundRect(om, om, w - om * 2, h - om * 2, 22);
-    this.bgGfx.fill({ color: 0x070113, alpha: 1 });
+    this.bgGfx.fill({ color: 0x440088, alpha: 1 });
 
     // water body
     this.bgGfx.roundRect(im, im, w - im * 2, h - im * 2, 16);
