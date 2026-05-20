@@ -487,15 +487,21 @@ button {
 }
 
 .detail-hero {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  margin-bottom: 40px;
+  margin-top: 40px;
 }
 
-.detail-hero-thumb {
+/* Images and videos: natural aspect ratio */
+.detail-hero img.detail-hero-thumb,
+.detail-hero video.detail-hero-thumb {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Gradient fallback div has no intrinsic size — give it a shape */
+.detail-hero div.detail-hero-thumb {
   width: 100%;
-  height: 100%;
+  aspect-ratio: 16 / 9;
 }
 
 .detail-title {
@@ -900,7 +906,7 @@ button {
 
 /* ===== FISHTANK PAGE ===== */
 #page-fishtank {
-  padding: 24px 32px 32px;
+  /* padding: 24px 32px 32px; */
   height: 100vh;
   box-sizing: border-box;
   overflow: hidden;
@@ -924,8 +930,8 @@ button {
   display: block;
 }
 
-@media (max-width: 768px) {
+/* @media (max-width: 768px) {
   #page-fishtank {
     padding: 70px 16px 20px;
   }
-}
+} */

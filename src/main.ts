@@ -133,6 +133,66 @@ const projects: Project[] = [
     tools: ['Tools used to make this here.'],
   },
   {
+    id: 'setting',
+    title: 'Setting',
+    category: 'illustration',
+    year: 2025,
+    description: 'Description here.',
+    detail: 'Details here.',
+    img: `${base}materials/setting.jpg`,
+    gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
+    size: 'half',
+    tools: ['Tools used to make this here.'],
+  },
+  {
+    id: 'setting-field',
+    title: 'Setting in the Field',
+    category: 'illustration',
+    year: 2025,
+    description: 'Description here.',
+    detail: 'Details here.',
+    img: `${base}materials/setting-field.jpg`,
+    gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
+    size: 'half',
+    tools: ['Tools used to make this here.'],
+  },
+  {
+    id: 'impression',
+    title: 'Impression',
+    category: 'illustration',
+    year: 2025,
+    description: 'Description here.',
+    detail: 'Details here.',
+    img: `${base}materials/impression.jpg`,
+    gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
+    size: 'half',
+    tools: ['Tools used to make this here.'],
+  },
+  {
+    id: 'audience',
+    title: 'Audience',
+    category: 'illustration',
+    year: 2025,
+    description: 'Description here.',
+    detail: 'Details here.',
+    img: `${base}materials/audience.jpg`,
+    gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
+    size: 'half',
+    tools: ['Tools used to make this here.'],
+  },
+  {
+    id: 'intro',
+    title: 'Intro',
+    category: 'illustration',
+    year: 2025,
+    description: 'Description here.',
+    detail: 'Details here.',
+    img: `${base}materials/intro.jpg`,
+    gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
+    size: 'half',
+    tools: ['Tools used to make this here.'],
+  },
+  {
     id: 'piss-guys',
     title: 'Piss Guys',
     category: 'illustration',
@@ -605,9 +665,6 @@ function openProjectDetail(id: string): void {
     : '';
 
   detailWrap.innerHTML = `
-    <div class="detail-hero">
-      ${mediaHTML(p.video, p.img, p.gradient, 'detail-hero-thumb', p.title)}
-    </div>
     <h1 class="detail-title">${p.title}</h1>
     <div class="detail-meta">
       <div class="detail-meta-item">Category <span>${categoryLabel(p.category)}</span></div>
@@ -617,6 +674,9 @@ function openProjectDetail(id: string): void {
     <div class="detail-body">
       <p>${p.description}</p>
       <p>${p.detail}</p>
+    </div>
+    <div class="detail-hero">
+      ${mediaHTML(p.video, p.img, p.gradient, 'detail-hero-thumb', p.title)}
     </div>
     ${galleryHTML}
   `;
