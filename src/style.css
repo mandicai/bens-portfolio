@@ -570,13 +570,14 @@ button {
   height: 100%;
 }
 
+/* ===== MOBILE HEADER ===== */
+.mobile-header {
+  display: none;
+}
+
 /* ===== MOBILE TOGGLE ===== */
 .menu-toggle {
-  display: none;
-  position: fixed;
-  top: 22px;
-  right: 22px;
-  z-index: 200;
+  display: flex;
   flex-direction: column;
   gap: 7px;
   padding: 6px;
@@ -642,13 +643,28 @@ button {
     width: 100%;
   }
 
-  .menu-toggle {
+  .mobile-header {
     display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    padding: 0 20px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    z-index: 200;
+  }
+
+  .mobile-logo {
+    font-size: 28px;
   }
 
   .page {
     padding: 24px 24px 64px;
-    padding-top: 70px;
+    padding-top: 80px;
   }
 
   .grid {

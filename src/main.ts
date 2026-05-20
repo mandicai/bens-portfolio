@@ -509,7 +509,7 @@ const filterBtns = document.querySelectorAll<HTMLButtonElement>('#filters .filte
 const writingFilterBtns = document.querySelectorAll<HTMLButtonElement>('#writingFilters .filter');
 const writingList = document.getElementById('writingList') as HTMLElement;
 const navItems = document.querySelectorAll<HTMLAnchorElement>('.nav-item');
-const logoEl = document.querySelector<HTMLAnchorElement>('.logo');
+const logoEls = document.querySelectorAll<HTMLAnchorElement>('.logo');
 const menuToggle = document.getElementById('menuToggle') as HTMLButtonElement;
 const sidebar = document.getElementById('sidebar') as HTMLElement;
 const sidebarOverlay = document.getElementById('sidebarOverlay') as HTMLElement;
@@ -752,9 +752,11 @@ navItems.forEach(link => {
   });
 });
 
-logoEl?.addEventListener('click', e => {
-  e.preventDefault();
-  navigateTo('visual');
+logoEls.forEach(el => {
+  el.addEventListener('click', e => {
+    e.preventDefault();
+    navigateTo('visual');
+  });
 });
 
 // ===== MOBILE SIDEBAR =====
