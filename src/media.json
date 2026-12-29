@@ -1,0 +1,173 @@
+{
+  "materials/agentman.png": {
+    "thumb": "optimized/materials/agentman.thumb.webp",
+    "full": "optimized/materials/agentman.full.webp"
+  },
+  "materials/alien.png": {
+    "thumb": "optimized/materials/alien.thumb.webp",
+    "full": "optimized/materials/alien.full.webp"
+  },
+  "materials/apple-box.mov": {
+    "thumb": "optimized/materials/apple-box.thumb.mp4",
+    "full": "optimized/materials/apple-box.full.mp4",
+    "poster": "optimized/materials/apple-box.poster.webp"
+  },
+  "materials/audience.jpg": {
+    "thumb": "optimized/materials/audience.thumb.webp",
+    "full": "optimized/materials/audience.full.webp"
+  },
+  "materials/ben-jerry.png": {
+    "thumb": "optimized/materials/ben-jerry.thumb.webp",
+    "full": "optimized/materials/ben-jerry.full.webp"
+  },
+  "materials/brain-ca-explainer-1.mov": {
+    "thumb": "optimized/materials/brain-ca-explainer-1.thumb.mp4",
+    "full": "optimized/materials/brain-ca-explainer-1.full.mp4",
+    "poster": "optimized/materials/brain-ca-explainer-1.poster.webp"
+  },
+  "materials/brain-ca-explainer-2.mov": {
+    "thumb": "optimized/materials/brain-ca-explainer-2.thumb.mp4",
+    "full": "optimized/materials/brain-ca-explainer-2.full.mp4",
+    "poster": "optimized/materials/brain-ca-explainer-2.poster.webp"
+  },
+  "materials/brain-ca-explainer-3.mov": {
+    "thumb": "optimized/materials/brain-ca-explainer-3.thumb.mp4",
+    "full": "optimized/materials/brain-ca-explainer-3.full.mp4",
+    "poster": "optimized/materials/brain-ca-explainer-3.poster.webp"
+  },
+  "materials/class.jpg": {
+    "thumb": "optimized/materials/class.thumb.webp",
+    "full": "optimized/materials/class.full.webp"
+  },
+  "materials/dream.mov": {
+    "thumb": "optimized/materials/dream.thumb.mp4",
+    "full": "optimized/materials/dream.full.mp4",
+    "poster": "optimized/materials/dream.poster.webp"
+  },
+  "materials/hannah.jpg": {
+    "thumb": "optimized/materials/hannah.thumb.webp",
+    "full": "optimized/materials/hannah.full.webp"
+  },
+  "materials/head-split.mov": {
+    "thumb": "optimized/materials/head-split.thumb.mp4",
+    "full": "optimized/materials/head-split.full.mp4",
+    "poster": "optimized/materials/head-split.poster.webp"
+  },
+  "materials/heartzilla.jpg": {
+    "thumb": "optimized/materials/heartzilla.thumb.webp",
+    "full": "optimized/materials/heartzilla.full.webp"
+  },
+  "materials/henry.jpg": {
+    "thumb": "optimized/materials/henry.thumb.webp",
+    "full": "optimized/materials/henry.full.webp"
+  },
+  "materials/impression.jpg": {
+    "thumb": "optimized/materials/impression.thumb.webp",
+    "full": "optimized/materials/impression.full.webp"
+  },
+  "materials/intro.jpg": {
+    "thumb": "optimized/materials/intro.thumb.webp",
+    "full": "optimized/materials/intro.full.webp"
+  },
+  "materials/john.jpg": {
+    "thumb": "optimized/materials/john.thumb.webp",
+    "full": "materials/john.jpg"
+  },
+  "materials/judgement.png": {
+    "thumb": "optimized/materials/judgement.thumb.webp",
+    "full": "optimized/materials/judgement.full.webp"
+  },
+  "materials/lady.gif": {
+    "full": "optimized/materials/lady.webp",
+    "thumb": "optimized/materials/lady.webp"
+  },
+  "materials/ladydrink.png": {
+    "thumb": "optimized/materials/ladydrink.thumb.webp",
+    "full": "optimized/materials/ladydrink.full.webp"
+  },
+  "materials/murderman.png": {
+    "thumb": "optimized/materials/murderman.thumb.webp",
+    "full": "optimized/materials/murderman.full.webp"
+  },
+  "materials/pissguys.jpg": {
+    "thumb": "optimized/materials/pissguys.thumb.webp",
+    "full": "optimized/materials/pissguys.full.webp"
+  },
+  "materials/purplesleep.png": {
+    "thumb": "optimized/materials/purplesleep.thumb.webp",
+    "full": "optimized/materials/purplesleep.full.webp"
+  },
+  "materials/sawthelight.png": {
+    "thumb": "optimized/materials/sawthelight.thumb.webp",
+    "full": "optimized/materials/sawthelight.full.webp"
+  },
+  "materials/setting-field.jpg": {
+    "thumb": "optimized/materials/setting-field.thumb.webp",
+    "full": "optimized/materials/setting-field.full.webp"
+  },
+  "materials/setting.jpg": {
+    "thumb": "optimized/materials/setting.thumb.webp",
+    "full": "optimized/materials/setting.full.webp"
+  },
+  "materials/toiletries.png": {
+    "thumb": "optimized/materials/toiletries.thumb.webp",
+    "full": "optimized/materials/toiletries.full.webp"
+  },
+  "materials/wine.mov": {
+    "thumb": "optimized/materials/wine.thumb.mp4",
+    "full": "optimized/materials/wine.full.mp4",
+    "poster": "optimized/materials/wine.poster.webp"
+  },
+  "materials/workin.jpg": {
+    "thumb": "optimized/materials/workin.thumb.webp",
+    "full": "optimized/materials/workin.full.webp"
+  },
+  "process/camera.jpg": {
+    "thumb": "optimized/process/camera.thumb.webp",
+    "full": "optimized/process/camera.full.webp"
+  },
+  "process/class-2.jpg": {
+    "thumb": "optimized/process/class-2.thumb.webp",
+    "full": "optimized/process/class-2.full.webp"
+  },
+  "process/impaled.jpg": {
+    "thumb": "optimized/process/impaled.thumb.webp",
+    "full": "optimized/process/impaled.full.webp"
+  },
+  "process/inglind.jpg": {
+    "thumb": "optimized/process/inglind.thumb.webp",
+    "full": "optimized/process/inglind.full.webp"
+  },
+  "process/love.jpg": {
+    "thumb": "optimized/process/love.thumb.webp",
+    "full": "optimized/process/love.full.webp"
+  },
+  "process/richard.jpg": {
+    "thumb": "optimized/process/richard.thumb.webp",
+    "full": "optimized/process/richard.full.webp"
+  },
+  "process/sketch-2.jpg": {
+    "thumb": "optimized/process/sketch-2.thumb.webp",
+    "full": "optimized/process/sketch-2.full.webp"
+  },
+  "process/sketch.jpg": {
+    "thumb": "optimized/process/sketch.thumb.webp",
+    "full": "optimized/process/sketch.full.webp"
+  },
+  "process/tedx.jpg": {
+    "thumb": "optimized/process/tedx.thumb.webp",
+    "full": "optimized/process/tedx.full.webp"
+  },
+  "process/thanksgivingman.jpg": {
+    "thumb": "optimized/process/thanksgivingman.thumb.webp",
+    "full": "optimized/process/thanksgivingman.full.webp"
+  },
+  "process/virus.png": {
+    "thumb": "optimized/process/virus.thumb.webp",
+    "full": "optimized/process/virus.full.webp"
+  },
+  "process/wakingup.jpg": {
+    "thumb": "optimized/process/wakingup.thumb.webp",
+    "full": "optimized/process/wakingup.full.webp"
+  }
+}

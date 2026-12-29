@@ -1,5 +1,6 @@
 import { content, escapeHTML as esc, textToHTML } from './content';
 import type { ProjectText, Text, Writing } from './content';
+import mediaCopies from './media.json';
 
 // All website text lives in /content.yaml. This file only holds media, layout and behavior.
 
@@ -423,9 +424,23 @@ function writingTypeLabel(type: Writing['type']): string {
 }
 
 // ===== MEDIA HELPER =====
-function mediaHTML(video: string | undefined, img: string | undefined, gradient: string, cls: string, alt: Text): string {
-  if (video) return `<video class="${cls}" src="${video}" autoplay muted loop playsinline></video>`;
-  if (img) return `<img class="${cls}" src="${img}" alt="${esc(alt)}" loading="lazy">`;
+type MediaSize = 'thumb' | 'full';
+const copies: Record<string, { thumb: string; full: string; poster?: string } | undefined> = mediaCopies;
+
+/** Web-sized copy of a file (made by `npm run optimize`), or the original if there is none. */
+function sized(url: string, size: MediaSize): string {
+  const copy = copies[url.slice(base.length)];
+  return copy ? base + copy[size] : url;
+}
+
+function posterAttr(url: string): string {
+  const poster = copies[url.slice(base.length)]?.poster;
+  return poster ? ` poster="${base}${poster}"` : '';
+}
+
+function mediaHTML(video: string | undefined, img: string | undefined, gradient: string, cls: string, alt: Text, size: MediaSize): string {
+  if (video) return `<video class="${cls}" src="${sized(video, size)}"${posterAttr(video)} autoplay muted loop playsinline></video>`;
+  if (img) return `<img class="${cls}" src="${sized(img, size)}" alt="${esc(alt)}" loading="lazy">`;
   return `<div class="${cls}" style="background: ${gradient}"></div>`;
 }
 
@@ -455,7 +470,7 @@ function videoLink(p: Project): string {
 /** Small preview used on grid cards. */
 function cardMediaHTML(p: Project): string {
   const thumb = parseEmbed(videoLink(p))?.thumb;
-  return mediaHTML(p.video, p.img ?? thumb, p.gradient, 'card-thumb', p.title);
+  return mediaHTML(p.video, p.img ?? thumb, p.gradient, 'card-thumb', p.title, 'thumb');
 }
 
 /** Large media: the linked video's player if there is one, otherwise the project's own file. */
@@ -465,7 +480,7 @@ function heroMediaHTML(p: Project): string {
   if (embed) {
     return `<iframe class="video-embed${embed.vertical ? ' vertical' : ''}" src="${esc(embed.src)}" title="${esc(p.title)}" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
   }
-  const media = mediaHTML(p.video, p.img, p.gradient, 'detail-hero-thumb', p.title);
+  const media = mediaHTML(p.video, p.img, p.gradient, 'detail-hero-thumb', p.title, 'full');
   return link
     ? `${media}<a class="contact-link watch-link" href="${esc(link)}" target="_blank" rel="noopener">${esc(labels.watch)}</a>`
     : media;
@@ -747,7 +762,7 @@ const processImages = [
 const processGrid = document.getElementById('processGrid') as HTMLElement;
 processGrid.innerHTML = processImages.map(file => `
   <div class="process-grid-item">
-    <img src="${base}process/${file}" alt="" loading="lazy">
+    <img src="${sized(`${base}process/${file}`, 'thumb')}" alt="" loading="lazy">
   </div>
 `).join('');
 
