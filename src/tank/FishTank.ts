@@ -145,25 +145,20 @@ export class FishTank {
   private drawBackground(): void {
     const w = this.app.renderer.width;
     const h = this.app.renderer.height;
-    const om = 24;
     const im = 36;
 
     this.bgGfx.clear();
 
-    // outer glass frame
-    this.bgGfx.roundRect(om, om, w - om * 2, h - om * 2, 22);
-    this.bgGfx.fill({ color: 0x440088, alpha: 1 });
-
     // water body
-    this.bgGfx.roundRect(im, im, w - im * 2, h - im * 2, 16);
-    this.bgGfx.fill({ color: 0x00b5d1, alpha: 1 });
+    this.bgGfx.rect(im, im, w - im * 2, h - im * 2);
+    this.bgGfx.fill({ color: 0x3f1c84, alpha: 1 });
 
     // top shimmer (light refraction)
-    this.bgGfx.roundRect(im, im, w - im * 2, 52, 16);
+    this.bgGfx.rect(im, im, w - im * 2, 52);
     this.bgGfx.fill({ color: 0x2055b0, alpha: 0.12 });
 
     // sandy bottom
-    this.bgGfx.roundRect(im, h - 78, w - im * 2, 42, 12);
+    this.bgGfx.rect(im, h - 78, w - im * 2, 42);
     this.bgGfx.fill({ color: 0x747373, alpha: 0.75 });
 
     // gravel pebbles
@@ -175,11 +170,6 @@ export class FishTank {
       this.bgGfx.circle(x, h - 66, r);
       this.bgGfx.fill({ color: 0x3a4e6a, alpha: 0.85 });
     }
-
-    // glass edge highlight
-    this.bgGfx.moveTo(om + 9, om + 14);
-    this.bgGfx.lineTo(om + 9, h - om - 14);
-    this.bgGfx.stroke({ color: 0xffffff, width: 2, alpha: 0.06 });
   }
 
   private initSeaweeds(w: number, h: number): void {

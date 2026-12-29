@@ -1,491 +1,351 @@
+import { content, escapeHTML as esc, textToHTML } from './content';
+import type { ProjectText, Text, Writing } from './content';
+
+// All website text lives in /content.yaml. This file only holds media, layout and behavior.
+
 // ===== TYPES =====
-interface Project {
+interface ProjectMedia {
   id: string;
-  title: string;
   category: 'animation' | 'motion' | 'illustration';
-  year: number;
-  description: string;
-  detail: string;
   video?: string;
   img?: string;
   gallery?: string[];
   gradient: string;
   size: 'full' | 'half';
-  tools: string[];
 }
 
-type WritingType = 'script' | 'treatment' | 'storyboard' | 'essay';
-
-interface Panel {
-  gradient: string;
-  caption: string;
-}
-
-interface Writing {
-  id: string;
-  title: string;
-  type: WritingType;
-  year: number;
-  excerpt: string;
-  content?: string;
-  panels?: Panel[];
-}
+type Project = ProjectMedia & ProjectText;
 
 type Page = 'visual' | 'writing' | 'process' | 'about' | 'fishtank' | 'detail';
 
 // ===== PROJECT DATA =====
 const base = import.meta.env.BASE_URL;
-const projects: Project[] = [
+// Text for each project comes from the entry with the same id in content.yaml.
+const projectMedia: ProjectMedia[] = [
+  {
+    id: 'or-nurse-stories',
+    category: 'animation',
+    gradient: 'linear-gradient(145deg, #c8e0dc 0%, #4f8a8b 100%)',
+    size: 'half',
+  },
   {
     id: 'brain-ca-explainer-1',
-    title: 'Brain-CA Explainer',
     category: 'animation',
-    year: 2025,
-    description: 'Description here.',
-    detail: 'Details here.',
     video: `${base}materials/brain-ca-explainer-1.mov`,
     gradient: 'linear-gradient(145deg, #c8d8e8 0%, #5878a8 100%)',
     size: 'half',
-    tools: ['Tools used to make this here.'],
   },
   {
     id: 'brain-ca-explainer-2',
-    title: 'Brain-CA Explainer Pt. 2',
     category: 'animation',
-    year: 2025,
-    description: 'Description here.',
-    detail: 'Details here.',
     video: `${base}materials/brain-ca-explainer-2.mov`,
     gradient: 'linear-gradient(145deg, #d0d8e8 0%, #6878b0 100%)',
     size: 'half',
-    tools: ['Tools used to make this here.'],
   },
   {
     id: 'brain-ca-explainer-3',
-    title: 'Brain-CA Explainer Pt. 3',
     category: 'animation',
-    year: 2025,
-    description: 'Description here.',
-    detail: 'Details here.',
     video: `${base}materials/brain-ca-explainer-3.mov`,
     gradient: 'linear-gradient(145deg, #d0d8e8 0%, #6878b0 100%)',
     size: 'half',
-    tools: ['Tools used to make this here.'],
   },
   {
     id: 'apple-box',
-    title: 'Apple Box',
     category: 'animation',
-    year: 2025,
-    description: 'Description here.',
-    detail: 'Details here.',
     video: `${base}materials/apple-box.mov`,
     gradient: 'linear-gradient(145deg, #e8dcc8 0%, #b89860 100%)',
     size: 'half',
-    tools: ['Tools used to make this here.'],
   },
   {
     id: 'head-split',
-    title: 'Head Split',
     category: 'animation',
-    year: 2025,
-    description: 'Description here.',
-    detail: 'Details here.',
     video: `${base}materials/head-split.mov`,
     gradient: 'linear-gradient(145deg, #e8c8c8 0%, #b06060 100%)',
     size: 'half',
-    tools: ['Tools used to make this here.'],
   },
   {
     id: 'wine',
-    title: 'Wine',
     category: 'animation',
-    year: 2025,
-    description: 'Description here.',
-    detail: 'Details here.',
     video: `${base}materials/wine.mov`,
     gradient: 'linear-gradient(145deg, #e8c8d8 0%, #a05878 100%)',
     size: 'half',
-    tools: ['Tools used to make this here.'],
   },
   {
     id: 'lady',
-    title: 'Lady',
     category: 'animation',
-    year: 2025,
-    description: 'Description here.',
-    detail: 'Details here.',
     img: `${base}materials/lady.gif`,
     gradient: 'linear-gradient(145deg, #e8d0c0 0%, #c09070 100%)',
     size: 'half',
-    tools: ['Tools used to make this here.'],
   },
   {
     id: 'dream',
-    title: 'Dream',
     category: 'animation',
-    year: 2025,
-    description: 'Description here.',
-    detail: 'Details here.',
     video: `${base}materials/dream.mov`,
     gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
     size: 'half',
-    tools: ['Tools used to make this here.'],
   },
   {
     id: 'setting',
-    title: 'Setting',
     category: 'illustration',
-    year: 2025,
-    description: 'Description here.',
-    detail: 'Details here.',
     img: `${base}materials/setting.jpg`,
     gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
     size: 'half',
-    tools: ['Tools used to make this here.'],
   },
   {
     id: 'setting-field',
-    title: 'Setting in the Field',
     category: 'illustration',
-    year: 2025,
-    description: 'Description here.',
-    detail: 'Details here.',
     img: `${base}materials/setting-field.jpg`,
     gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
     size: 'half',
-    tools: ['Tools used to make this here.'],
   },
   {
     id: 'impression',
-    title: 'Impression',
     category: 'illustration',
-    year: 2025,
-    description: 'Description here.',
-    detail: 'Details here.',
     img: `${base}materials/impression.jpg`,
     gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
     size: 'half',
-    tools: ['Tools used to make this here.'],
   },
   {
     id: 'audience',
-    title: 'Audience',
     category: 'illustration',
-    year: 2025,
-    description: 'Description here.',
-    detail: 'Details here.',
     img: `${base}materials/audience.jpg`,
     gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
     size: 'half',
-    tools: ['Tools used to make this here.'],
   },
   {
     id: 'intro',
-    title: 'Intro',
     category: 'illustration',
-    year: 2025,
-    description: 'Description here.',
-    detail: 'Details here.',
     img: `${base}materials/intro.jpg`,
     gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
     size: 'half',
-    tools: ['Tools used to make this here.'],
   },
   {
     id: 'piss-guys',
-    title: 'Piss Guys',
     category: 'illustration',
-    year: 2025,
-    description: 'Description here.',
-    detail: 'Details here.',
     img: `${base}materials/pissguys.jpg`,
     gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
     size: 'half',
-    tools: ['Tools used to make this here.'],
   },
   {
     id: 'henry',
-    title: 'Henry the Knifethrower',
     category: 'illustration',
-    year: 2025,
-    description: 'Description here.',
-    detail: 'Details here.',
     img: `${base}materials/henry.jpg`,
     gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
     size: 'half',
-    tools: ['Tools used to make this here.'],
   },
   {
     id: 'judgement',
-    title: 'Judgement',
     category: 'illustration',
-    year: 2025,
-    description: 'Description here.',
-    detail: 'Details here.',
     img: `${base}materials/judgement.png`,
     gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
     size: 'half',
-    tools: ['Tools used to make this here.'],
   },
   {
     id: 'class-1',
-    title: 'Class',
     category: 'illustration',
-    year: 2025,
-    description: 'Description here.',
-    detail: 'Details here.',
     img: `${base}materials/class.jpg`,
     gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
     size: 'half',
-    tools: ['Tools used to make this here.'],
   },
-  // {
-  //   id: 'class-2',
-  //   title: 'Class Pt. 2',
-  //   category: 'illustration',
-  //   year: 2025,
-  //   description: 'Description here.',
-  //   detail: 'Details here.',
-  //   img: `${base}materials/class-2.png`,
-  //   gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
-  //   size: 'half',
-  //   tools: ['Tools used to make this here.'],
-  // },
   {
     id: 'toiletries',
-    title: 'Toiletries',
     category: 'illustration',
-    year: 2025,
-    description: 'Description here.',
-    detail: 'Details here.',
     img: `${base}materials/toiletries.png`,
     gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
     size: 'half',
-    tools: ['Tools used to make this here.'],
   },
   {
     id: 'heartzilla',
-    title: 'Heartzilla',
     category: 'illustration',
-    year: 2025,
-    description: 'Description here.',
-    detail: 'Details here.',
     img: `${base}materials/heartzilla.jpg`,
     gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
     size: 'half',
-    tools: ['Tools used to make this here.'],
   },
   {
     id: 'murderman',
-    title: 'Murderman',
     category: 'illustration',
-    year: 2025,
-    description: 'Description here.',
-    detail: 'Details here.',
     img: `${base}materials/murderman.png`,
     gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
     size: 'half',
-    tools: ['Tools used to make this here.'],
   },
   {
     id: 'saw-the-light',
-    title: 'Saw the Light',
     category: 'illustration',
-    year: 2025,
-    description: 'Description here.',
-    detail: 'Details here.',
     img: `${base}materials/sawthelight.png`,
     gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
     size: 'half',
-    tools: ['Tools used to make this here.'],
   },
   {
     id: 'lady-drink',
-    title: 'Lady Drink',
     category: 'illustration',
-    year: 2025,
-    description: 'Description here.',
-    detail: 'Details here.',
     img: `${base}materials/ladydrink.png`,
     gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
     size: 'half',
-    tools: ['Tools used to make this here.'],
   },
   {
     id: 'hannah',
-    title: 'Hannah',
     category: 'illustration',
-    year: 2025,
-    description: 'Description here.',
-    detail: 'Details here.',
     img: `${base}materials/hannah.jpg`,
     gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
     size: 'half',
-    tools: ['Tools used to make this here.'],
   },
   {
     id: 'ben-jerry',
-    title: 'Ben and Jerry',
     category: 'illustration',
-    year: 2025,
-    description: 'Description here.',
-    detail: 'Details here.',
     img: `${base}materials/ben-jerry.png`,
     gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
     size: 'half',
-    tools: ['Tools used to make this here.'],
   },
   {
     id: 'john',
-    title: 'John',
     category: 'illustration',
-    year: 2025,
-    description: 'Description here.',
-    detail: 'Details here.',
     img: `${base}materials/john.jpg`,
     gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
     size: 'half',
-    tools: ['Tools used to make this here.'],
   },
   {
     id: 'purplesleep',
-    title: 'Purple Sleep',
     category: 'illustration',
-    year: 2025,
-    description: 'Description here.',
-    detail: 'Details here.',
     img: `${base}materials/purplesleep.png`,
     gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
     size: 'half',
-    tools: ['Tools used to make this here.'],
   },
   {
     id: 'agentman',
-    title: 'Agentman',
     category: 'illustration',
-    year: 2025,
-    description: 'Description here.',
-    detail: 'Details here.',
     img: `${base}materials/agentman.png`,
     gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
     size: 'half',
-    tools: ['Tools used to make this here.'],
   },
   {
     id: 'alien',
-    title: 'Alien',
     category: 'illustration',
-    year: 2025,
-    description: 'Description here.',
-    detail: 'Details here.',
     img: `${base}materials/alien.png`,
     gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
     size: 'half',
-    tools: ['Tools used to make this here.'],
+  },
+  // Sketches and comics, also shown on the Process page
+  {
+    id: 'class-2',
+    category: 'illustration',
+    img: `${base}process/class-2.jpg`,
+    gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
+    size: 'half',
+  },
+  {
+    id: 'inglind',
+    category: 'illustration',
+    img: `${base}process/inglind.jpg`,
+    gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
+    size: 'half',
+  },
+  {
+    id: 'love',
+    category: 'illustration',
+    img: `${base}process/love.jpg`,
+    gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
+    size: 'half',
+  },
+  {
+    id: 'richard',
+    category: 'illustration',
+    img: `${base}process/richard.jpg`,
+    gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
+    size: 'half',
+  },
+  {
+    id: 'sketch',
+    category: 'illustration',
+    img: `${base}process/sketch.jpg`,
+    gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
+    size: 'half',
+  },
+  {
+    id: 'sketch-2',
+    category: 'illustration',
+    img: `${base}process/sketch-2.jpg`,
+    gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
+    size: 'half',
+  },
+  {
+    id: 'tedx',
+    category: 'illustration',
+    img: `${base}process/tedx.jpg`,
+    gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
+    size: 'half',
+  },
+  {
+    id: 'thanksgiving-man',
+    category: 'illustration',
+    img: `${base}process/thanksgivingman.jpg`,
+    gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
+    size: 'half',
+  },
+  {
+    id: 'virus',
+    category: 'illustration',
+    img: `${base}process/virus.png`,
+    gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
+    size: 'half',
+  },
+  {
+    id: 'waking-up',
+    category: 'illustration',
+    img: `${base}process/wakingup.jpg`,
+    gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
+    size: 'half',
+  },
+  {
+    id: 'impaled',
+    category: 'illustration',
+    img: `${base}process/impaled.jpg`,
+    gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
+    size: 'half',
+  },
+  {
+    id: 'camera',
+    category: 'illustration',
+    img: `${base}process/camera.jpg`,
+    gradient: 'linear-gradient(145deg, #c8d0e8 0%, #6070b0 100%)',
+    size: 'half',
   },
 ];
 
-// ===== WRITING DATA =====
-const writings: Writing[] = [
-  {
-    id: 'night-walk-script',
-    title: 'Night Walk',
-    type: 'script',
-    year: 2025,
-    excerpt: 'A short film script following a night-shift worker through an imagined city at 3am. Companion piece to the animation of the same name.',
-    content: `<p class="script-scene">EXT. CITY STREET — NIGHT</p>
-<p>The street is empty in the particular way that 3am streets are — not abandoned, just exhaled. One streetlight flickers; it has been flickering for months.</p>
-<p>MAYA (30s, scrubs, worn shoes) walks with the practiced economy of someone who has done this walk a thousand times. She doesn't look up.</p>
-<p>A cat watches from a stoop. Maya stops.</p>
-<p class="script-char">MAYA</p>
-<p class="script-dial">I know.</p>
-<p>She keeps walking. The city opens: water in the distance, a bridge, the orange sodium glow of the port reflected in black water.</p>
-<p class="script-scene">EXT. BRIDGE — CONTINUOUS</p>
-<p>She stops at the midpoint. For the first time she looks up — at the lights, at the water, at the sky which is doing something complicated between dark and not-dark.</p>
-<p class="script-action">She exhales. Something releases.</p>
-<p class="script-char">MAYA</p>
-<p class="script-dial">(to no one)<br>Almost.</p>
-<p>She turns and walks home. The streetlight keeps flickering.</p>
-<p class="script-scene">FADE OUT.</p>`,
-  },
-  {
-    id: 'bloom-treatment',
-    title: 'Bloom: A Brand Treatment',
-    type: 'treatment',
-    year: 2025,
-    excerpt: 'Brand motion treatment for a botanical startup — outlining the visual language, animation principles, and campaign approach.',
-    content: `<h3>Overview</h3>
-<p>Bloom is a botanical wellness brand built around the idea that growth is never linear. The motion system should embody this — not the clean arcs of conventional brand animation, but something that feels genuinely organic. Imperfect. Alive.</p>
-<h3>Visual Language</h3>
-<p>The primary motion metaphor is the time-lapse: things unfolding faster than the eye expects, revealing structure that would otherwise be invisible. Typography grows from a single point. Color bleeds rather than cuts. Nothing arrives instantly — everything arrives.</p>
-<h3>Animation Principles</h3>
-<p>Easing: natural, asymmetric. Fast in, slow out — mimicking the actual physics of growth. No bounce. No overshoot. The imperfect precision of something alive.</p>
-<p>Color: the palette transitions between states rather than switching. Every cut is a dissolve at the color level. Whites hold warmth; greens tip slightly toward yellow, the way real plants do in real light.</p>
-<h3>Deliverables</h3>
-<p>Logo animation (3 versions: 3s, 6s, 15s), social motion system, campaign title card templates, and a motion style guide documenting easing curves and timing ratios for in-house use.</p>`,
-  },
-  {
-    id: 'on-stillness',
-    title: 'On Stillness',
-    type: 'essay',
-    year: 2024,
-    excerpt: 'An essay on the pause between frames — what stillness communicates in animation, and why the most important moment in a loop is often the one where nothing moves.',
-    content: `<p>The hold is the hardest part to get right.</p>
-<p>In animation we talk endlessly about motion — about timing and spacing, about the arcs that make a movement feel physical, about anticipation and follow-through. We have vocabulary for how things move. We have almost no vocabulary for how things stop.</p>
-<p>But the pause is where meaning accumulates. A character who moves constantly communicates nothing about their inner life. It's the moment of stillness — the held breath, the glance that lands and stays — that reveals intention. The audience leans forward.</p>
-<p>This is not about freeze frames. A freeze is a technical artifact, a thing that happens when nothing is keyframed. Stillness is a choice — a held pose that acknowledges its own duration, that knows the audience is watching and decides, for this moment, not to move. It's the difference between a photograph and a painting. One is captured; one is made.</p>
-<p>The best loops I know are the ones where you could watch them indefinitely without boredom. Not because they are complex but because they breathe. They have a stillness inside the motion — a center around which everything else turns.</p>
-<p>There is a particular quality to a well-held pose: it has weight without tension, presence without performance. The character exists in it rather than enduring it. Getting there usually means throwing away the first three versions and asking yourself what the character is actually doing, not what they are supposed to be doing.</p>`,
-  },
-  {
-    id: 'paper-world-storyboard',
-    title: 'Paper World',
-    type: 'storyboard',
-    year: 2024,
-    excerpt: 'Storyboard sequence for a short animated piece set in the Paper World universe — an explorer navigating a landscape made entirely from found paper.',
-    panels: [
-      { gradient: 'linear-gradient(145deg, #f8f2e0 0%, #eeddb0 100%)', caption: 'Wide: the Paper Plains at dawn. Everything still.' },
-      { gradient: 'linear-gradient(145deg, #f2e8d0 0%, #e4cfa0 100%)', caption: 'EXPLORER crests a ridge. Small against the landscape.' },
-      { gradient: 'linear-gradient(145deg, #ede0c0 0%, #d8be88 100%)', caption: 'CU: boots on crinkled terrain. Each step sounds like paper.' },
-      { gradient: 'linear-gradient(145deg, #e8d8b0 0%, #ccac70 100%)', caption: 'POV: a valley below. A tower of folded paper rises from the center.' },
-      { gradient: 'linear-gradient(145deg, #e4d4a8 0%, #c8a860 100%)', caption: 'Explorer descends. Wind rises — pages flutter at the edges of frame.' },
-      { gradient: 'linear-gradient(145deg, #e0d0a0 0%, #c0a050 100%)', caption: 'At the tower base. It\'s enormous. Made from thousands of layered pages.' },
-      { gradient: 'linear-gradient(145deg, #dcd0a0 0%, #b89848 100%)', caption: 'CU: a single page pressed against the surface. Text: almost legible.' },
-      { gradient: 'linear-gradient(145deg, #f0e4b8 0%, #d4b058 100%)', caption: 'Wide: Explorer and tower. The scale, finally, is understood.' },
-    ],
-  },
-  {
-    id: 'coastal-dream-treatment',
-    title: 'Coastal Dream: Festival Identity',
-    type: 'treatment',
-    year: 2023,
-    excerpt: 'Motion identity treatment for an independent film festival — on the aesthetic, typography choices, and the feeling the sequences should leave behind.',
-    content: `<h3>The Feeling</h3>
-<p>The festival takes place on the coast. That's the starting point — not the literal coast but the feeling of it. The quality of light at 5pm in autumn. The particular blue of a sky about to change. Distance.</p>
-<h3>Typography</h3>
-<p>The title treatment is slow. Slower than it probably should be. Letters arrive individually from the left edge of frame — not dramatically, the way blockbuster titles arrive, but quietly, the way you notice something that's been there the whole time. The festival name is complete before you realize it's been assembling.</p>
-<h3>Motion System</h3>
-<p>Everything moves at low speed with long eases. Nothing cuts; everything transitions. Color grading pushes toward the desaturated end of the palette — except the sky, which is allowed to be exactly as blue as it is.</p>
-<h3>Sound</h3>
-<p>The sequences should be scored, not sound-designed. Ambient scoring, not dramatic underscore. Something that could play in a gallery and not feel out of place. The festival will commission this separately; the motion should feel complete without it and better with it.</p>`,
-  },
-  {
-    id: 'pulse-notes',
-    title: 'Pulse: Working Notes',
-    type: 'essay',
-    year: 2023,
-    excerpt: 'Working notes from the making of Pulse — on translating transit data into visual rhythm, and what gets lost and found in the translation.',
-    content: `<p>The data came as a CSV. 847,000 rows. Each row: a timestamp, a route number, a stop ID, a count of boardings and alightings.</p>
-<p>My first instinct was to make it beautiful — to find the visual logic already present in the numbers and reveal it. This is the usual instinct with data visualization. The data knows something; the designer's job is to let it speak.</p>
-<p>But transit data is not beautiful data. It is irregular, incomplete, and shaped by forces that have nothing to do with aesthetics: staffing shortages, signal failures, a Tuesday in February when it snowed. The pattern I found wasn't the shape of movement; it was the shape of constraint.</p>
-<p>So I made that instead. Pulse is not an optimistic piece. The rhythm it finds is effortful — surges and pauses that mirror the experience of the network rather than an abstraction of it. Some people find it anxious to watch. That seems correct.</p>
-<p>The lesson I keep arriving at, with data work: the most interesting thing is usually not the data but the gap in it. What didn't get counted. The route that stops running at 10pm. The neighborhood where the counts thin out and don't come back.</p>`,
-  },
+const projects: Project[] = projectMedia.flatMap(media => {
+  const text = content.projects[media.id];
+  if (!text) {
+    console.warn(`content.yaml has no text for project "${media.id}", so it is hidden.`);
+    return [];
+  }
+  return [{ ...media, ...text }];
+});
+
+const writings = content.writings;
+
+// Placeholder artwork, reused in order if there are more items than gradients
+const panelGradients = [
+  'linear-gradient(145deg, #f8f2e0 0%, #eeddb0 100%)',
+  'linear-gradient(145deg, #f2e8d0 0%, #e4cfa0 100%)',
+  'linear-gradient(145deg, #ede0c0 0%, #d8be88 100%)',
+  'linear-gradient(145deg, #e8d8b0 0%, #ccac70 100%)',
+  'linear-gradient(145deg, #e4d4a8 0%, #c8a860 100%)',
+  'linear-gradient(145deg, #e0d0a0 0%, #c0a050 100%)',
+  'linear-gradient(145deg, #dcd0a0 0%, #b89848 100%)',
+  'linear-gradient(145deg, #f0e4b8 0%, #d4b058 100%)',
 ];
+
+const processGradients = [
+  'linear-gradient(145deg, #e8d0c0 0%, #c8a888 60%, #a87050 100%)',
+  'linear-gradient(145deg, #c0cce8 0%, #8898c8 60%, #5060a0 100%)',
+  'linear-gradient(145deg, #d0e8c0 0%, #88c878 60%, #409040 100%)',
+];
+
+// ===== DISPLAY OPTIONS =====
+// Years stay in content.yaml; set this to true to show them on the site again.
+const showYears: boolean = false;
 
 // ===== STATE =====
-let currentFilter = 'all';
+let currentFilter = 'latest';
 let currentWritingFilter = 'all';
 let previousPage: Page = 'visual';
 
@@ -552,29 +412,97 @@ function navigateTo(page: Page): void {
 }
 
 // ===== LABEL HELPERS =====
+const labels = content.labels;
+
 function categoryLabel(cat: Project['category']): string {
-  const map: Record<string, string> = { animation: 'Animation', motion: 'Motion Design', illustration: 'Illustration' };
-  return map[cat] ?? cat;
+  return esc(content.project_categories[cat] ?? cat);
 }
 
-function writingTypeLabel(type: WritingType): string {
-  const map: Record<WritingType, string> = { script: 'Script', treatment: 'Treatment', storyboard: 'Storyboard', essay: 'Essay' };
-  return map[type];
+function writingTypeLabel(type: Writing['type']): string {
+  return esc(content.writing_types[type] ?? type);
 }
 
 // ===== MEDIA HELPER =====
-function mediaHTML(video: string | undefined, img: string | undefined, gradient: string, cls: string, alt: string): string {
+function mediaHTML(video: string | undefined, img: string | undefined, gradient: string, cls: string, alt: Text): string {
   if (video) return `<video class="${cls}" src="${video}" autoplay muted loop playsinline></video>`;
-  if (img) return `<img class="${cls}" src="${img}" alt="${alt}" loading="lazy">`;
+  if (img) return `<img class="${cls}" src="${img}" alt="${esc(alt)}" loading="lazy">`;
   return `<div class="${cls}" style="background: ${gradient}"></div>`;
+}
+
+interface Embed { src: string; vertical: boolean; thumb?: string; }
+
+/** Player address for a YouTube, Vimeo or Instagram link; null for any other link. */
+function parseEmbed(link: string): Embed | null {
+  const yt = link.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|(shorts)\/))([\w-]{11})/);
+  if (yt) {
+    return {
+      src: `https://www.youtube-nocookie.com/embed/${yt[2]}`,
+      vertical: Boolean(yt[1]),
+      thumb: `https://i.ytimg.com/vi/${yt[2]}/hqdefault.jpg`,
+    };
+  }
+  const vimeo = link.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/);
+  if (vimeo) return { src: `https://player.vimeo.com/video/${vimeo[1]}${vimeo[2] ? `?h=${vimeo[2]}` : ''}`, vertical: false };
+  const insta = link.match(/instagram\.com\/(?:[\w.]+\/)?(p|reels?|tv)\/([\w-]+)/);
+  if (insta) return { src: `https://www.instagram.com/${insta[1] === 'reels' ? 'reel' : insta[1]}/${insta[2]}/embed/`, vertical: true };
+  return null;
+}
+
+function videoLink(p: Project): string {
+  return String(p.video_link ?? '').trim();
+}
+
+/** Small preview used on grid cards. */
+function cardMediaHTML(p: Project): string {
+  const thumb = parseEmbed(videoLink(p))?.thumb;
+  return mediaHTML(p.video, p.img ?? thumb, p.gradient, 'card-thumb', p.title);
+}
+
+/** Large media: the linked video's player if there is one, otherwise the project's own file. */
+function heroMediaHTML(p: Project): string {
+  const link = videoLink(p);
+  const embed = parseEmbed(link);
+  if (embed) {
+    return `<iframe class="video-embed${embed.vertical ? ' vertical' : ''}" src="${esc(embed.src)}" title="${esc(p.title)}" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+  }
+  const media = mediaHTML(p.video, p.img, p.gradient, 'detail-hero-thumb', p.title);
+  return link
+    ? `${media}<a class="contact-link watch-link" href="${esc(link)}" target="_blank" rel="noopener">${esc(labels.watch)}</a>`
+    : media;
 }
 
 function isVideo(src: string): boolean {
   return /\.(mp4|mov|webm)$/i.test(src);
 }
 
+// ===== RENDER LATEST (video with its description alongside) =====
+function renderLatest(): void {
+  grid.innerHTML = projects.filter(p => p.latest).map(p => `
+    <article class="latest-item">
+      <div class="latest-media detail-hero">${heroMediaHTML(p)}</div>
+      <div class="latest-text">
+        <h2 class="latest-title">${esc(p.title)}</h2>
+        <div class="detail-body">
+          ${textToHTML(p.description)}
+        </div>
+        <button class="contact-link latest-more" data-id="${p.id}">${esc(labels.more)}</button>
+      </div>
+    </article>
+  `).join('');
+
+  grid.querySelectorAll<HTMLButtonElement>('.latest-more').forEach(btn => {
+    btn.addEventListener('click', () => { const id = btn.dataset['id']; if (id) openProjectDetail(id); });
+  });
+}
+
 // ===== RENDER PROJECT GRID =====
 function renderGrid(filter: string): void {
+  grid.classList.toggle('latest', filter === 'latest');
+  if (filter === 'latest') {
+    renderLatest();
+    return;
+  }
+
   const list = filter === 'all' ? projects : projects.filter(p => p.category === filter);
 
   grid.innerHTML = list.map((p, i) => `
@@ -583,21 +511,21 @@ function renderGrid(filter: string): void {
       data-id="${p.id}"
       role="button"
       tabindex="0"
-      aria-label="View project: ${p.title}"
+      aria-label="View project: ${esc(p.title)}"
       style="animation-delay: ${i * 55}ms"
     >
       <div class="card-visual">
-        ${mediaHTML(p.video, p.img, p.gradient, 'card-thumb', p.title)}
+        ${cardMediaHTML(p)}
         <div class="card-overlay">
           <div class="card-overlay-text">
-            <div class="card-overlay-title">${p.title}</div>
+            <div class="card-overlay-title">${esc(p.title)}</div>
             <div class="card-overlay-cat">${categoryLabel(p.category)}</div>
           </div>
         </div>
       </div>
       <div class="card-label">
-        <span class="card-name">${p.title}</span>
-        <span class="card-tag">${p.year}</span>
+        <span class="card-name">${esc(p.title)}</span>
+        ${showYears ? `<span class="card-tag">${esc(p.year)}</span>` : ''}
       </div>
     </div>
   `).join('');
@@ -609,12 +537,43 @@ function renderGrid(filter: string): void {
   });
 }
 
+// ===== FADE BETWEEN FILTERS =====
+const FADE_OUT_MS = 400; // keep in step with .grid.fading in style.css
+const MEDIA_WAIT_MS = 700;
+let fadeId = 0;
+
+const wait = (ms: number): Promise<void> => new Promise(resolve => setTimeout(resolve, ms));
+
+/** Resolves once the on-screen pictures and videos can be drawn, so they don't pop in mid-fade. */
+function visibleMediaReady(): Promise<unknown> {
+  const media = [...grid.querySelectorAll<HTMLImageElement | HTMLVideoElement>('img, video')]
+    .filter(el => el.getBoundingClientRect().top < window.innerHeight);
+  return Promise.all(media.map(el => new Promise<void>(resolve => {
+    const ready = el instanceof HTMLImageElement ? el.complete : el.readyState >= 2;
+    if (ready) return resolve();
+    el.addEventListener(el instanceof HTMLImageElement ? 'load' : 'loadeddata', () => resolve(), { once: true });
+    el.addEventListener('error', () => resolve(), { once: true });
+  })));
+}
+
+/** Fades the current work out, swaps it while invisible, then fades the new work in. */
+async function fadeToFilter(filter: string): Promise<void> {
+  const id = ++fadeId; // a newer click takes over from an older one
+  grid.classList.add('fading', 'no-stagger');
+  await wait(FADE_OUT_MS);
+  if (id !== fadeId) return;
+  renderGrid(filter);
+  await Promise.race([visibleMediaReady(), wait(MEDIA_WAIT_MS)]);
+  if (id !== fadeId) return;
+  grid.classList.remove('fading');
+}
+
 // ===== RENDER WRITING LIST =====
 function renderWriting(filter: string): void {
   const list = filter === 'all' ? writings : writings.filter(w => w.type === filter);
 
   if (list.length === 0) {
-    writingList.innerHTML = '<p class="writing-empty">No pieces in this category yet.</p>';
+    writingList.innerHTML = `<p class="writing-empty">${esc(labels.no_writing)}</p>`;
     return;
   }
 
@@ -624,18 +583,18 @@ function renderWriting(filter: string): void {
       data-id="${w.id}"
       role="button"
       tabindex="0"
-      aria-label="Read: ${w.title}"
+      aria-label="Read: ${esc(w.title)}"
       style="animation-delay: ${i * 60}ms"
     >
       <div class="writing-row">
-        <h3 class="writing-title">${w.title}</h3>
+        <h3 class="writing-title">${esc(w.title)}</h3>
         <div class="writing-info">
           <span class="writing-type-badge">${writingTypeLabel(w.type)}</span>
-          <span class="writing-year">${w.year}</span>
+          ${showYears ? `<span class="writing-year">${esc(w.year)}</span>` : ''}
         </div>
       </div>
-      <p class="writing-excerpt">${w.excerpt}</p>
-      <span class="writing-cta">Read &rarr;</span>
+      <p class="writing-excerpt">${esc(w.excerpt)}</p>
+      <span class="writing-cta">${esc(labels.read)}</span>
     </div>
   `).join('');
 
@@ -664,19 +623,18 @@ function openProjectDetail(id: string): void {
       </div>`
     : '';
 
+  const bodyHTML = textToHTML(p.description) + textToHTML(p.detail);
+
   detailWrap.innerHTML = `
-    <h1 class="detail-title">${p.title}</h1>
+    <h1 class="detail-title">${esc(p.title)}</h1>
     <div class="detail-meta">
-      <div class="detail-meta-item">Category <span>${categoryLabel(p.category)}</span></div>
-      <div class="detail-meta-item">Year <span>${p.year}</span></div>
-      <div class="detail-meta-item">Tools <span>${p.tools.slice(0, 2).join(', ')}</span></div>
+      <div class="detail-meta-item">${esc(labels.category)} <span>${categoryLabel(p.category)}</span></div>
+      ${showYears ? `<div class="detail-meta-item">${esc(labels.year)} <span>${esc(p.year)}</span></div>` : ''}
+      ${p.tools ? `<div class="detail-meta-item">${esc(labels.tools)} <span>${esc(p.tools)}</span></div>` : ''}
     </div>
-    <div class="detail-body">
-      <p>${p.description}</p>
-      <p>${p.detail}</p>
-    </div>
+    ${bodyHTML ? `<div class="detail-body">${bodyHTML}</div>` : ''}
     <div class="detail-hero">
-      ${mediaHTML(p.video, p.img, p.gradient, 'detail-hero-thumb', p.title)}
+      ${heroMediaHTML(p)}
     </div>
     ${galleryHTML}
   `;
@@ -694,26 +652,26 @@ function openWritingDetail(id: string): void {
   if (w.panels) {
     bodyHTML = `
       <div class="panel-grid">
-        ${w.panels.map((panel, i) => `
+        ${w.panels.map((caption, i) => `
           <div class="panel">
             <div class="panel-frame">
-              <div style="width:100%;height:100%;background:${panel.gradient}"></div>
+              <div style="width:100%;height:100%;background:${panelGradients[i % panelGradients.length]}"></div>
               <span class="panel-num">${String(i + 1).padStart(2, '0')}</span>
             </div>
-            <p class="panel-caption">${panel.caption}</p>
+            <p class="panel-caption">${esc(caption)}</p>
           </div>
         `).join('')}
       </div>
     `;
-  } else if (w.content) {
-    bodyHTML = `<div class="writing-body">${w.content}</div>`;
+  } else if (w.text) {
+    bodyHTML = `<div class="writing-body">${textToHTML(w.text, w.type === 'script')}</div>`;
   }
 
   detailWrap.innerHTML = `
-    <h1 class="detail-title">${w.title}</h1>
+    <h1 class="detail-title">${esc(w.title)}</h1>
     <div class="detail-meta">
-      <div class="detail-meta-item">Type <span>${writingTypeLabel(w.type)}</span></div>
-      <div class="detail-meta-item">Year <span>${w.year}</span></div>
+      <div class="detail-meta-item">${esc(labels.type)} <span>${writingTypeLabel(w.type)}</span></div>
+      ${showYears ? `<div class="detail-meta-item">${esc(labels.year)} <span>${esc(w.year)}</span></div>` : ''}
     </div>
     ${bodyHTML}
   `;
@@ -727,7 +685,7 @@ filterBtns.forEach(btn => {
     filterBtns.forEach(f => f.classList.remove('active'));
     btn.classList.add('active');
     currentFilter = btn.dataset['filter'] ?? 'all';
-    renderGrid(currentFilter);
+    void fadeToFilter(currentFilter);
   });
 });
 
@@ -793,6 +751,25 @@ processGrid.innerHTML = processImages.map(file => `
   </div>
 `).join('');
 
+// ===== PROCESS STEPS =====
+const processSteps = document.getElementById('processSteps') as HTMLElement;
+processSteps.innerHTML = content.process_page.steps.map((step, i) => `
+  <div class="process-item">
+    <div class="process-num">${String(i + 1).padStart(2, '0')}</div>
+    <div class="process-img-wrap">
+      <div class="process-placeholder" style="background: ${processGradients[i % processGradients.length]}"></div>
+    </div>
+    <div class="process-desc">
+      <h3>${esc(step.title)}</h3>
+      ${textToHTML(step.text)}
+    </div>
+  </div>
+`).join('');
+
+// ===== ABOUT TEXT =====
+const aboutText = document.getElementById('aboutText') as HTMLElement;
+aboutText.insertAdjacentHTML('afterbegin', textToHTML(content.about_page.text));
+
 // ===== INIT =====
-renderGrid('all');
+renderGrid(currentFilter);
 renderWriting('all');

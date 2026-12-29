@@ -1,10 +1,11 @@
 <!doctype html>
+<!-- Text in {{double braces}} is filled in from content.yaml -->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Ben Felix — Animator &amp; Writer" />
-    <title>Ben Felix — Animator &amp; Writer</title>
+    <meta name="description" content="{{site.search_description}}" />
+    <title>{{site.browser_title}}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Rubik+Glitch&family=Rubik+Scribble&family=Rubik+80s+Fade&family=Rubik+Bubbles&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
@@ -17,24 +18,24 @@
       <aside class="sidebar" id="sidebar">
         <div class="sidebar-inner">
           <div class="sidebar-top">
-            <img class="bio-pic" src="/materials/workin.jpg" alt="Ben Felix">
-            <a class="logo" data-page="visual" href="#">Ben Felix</a>
-            <p class="logo-sub">Animator &middot; Writer &middot; Illustrator</p>
+            <img class="bio-pic" src="/materials/workin.jpg" alt="{{site.name}}">
+            <a class="logo" data-page="visual" href="#">{{site.name}}</a>
+            <p class="logo-sub">{{site.tagline}}</p>
           </div>
 
           <nav class="main-nav">
-            <a class="nav-item active" data-page="visual" href="#">Visual Work</a>
-            <a class="nav-item" data-page="writing" href="#">Writing</a>
-            <a class="nav-item" data-page="process" href="#">Process</a>
-            <a class="nav-item" data-page="about" href="#">About</a>
-            <a class="nav-item" data-page="fishtank" href="#">Fishtank</a>
+            <a class="nav-item active" data-page="visual" href="#">{{menu.visual}}</a>
+            <a class="nav-item" data-page="writing" href="#">{{menu.writing}}</a>
+            <!-- Hidden until the Process page is filled out: <a class="nav-item" data-page="process" href="#">{{menu.process}}</a> -->
+            <a class="nav-item" data-page="about" href="#">{{menu.about}}</a>
+            <a class="nav-item" data-page="fishtank" href="#">{{menu.fishtank}}</a>
           </nav>
 
           <div class="sidebar-bottom">
-            <!-- <a class="contact-link" href="mailto:benjaminpfelix@gmail.com">benjaminpfelix@gmail.com</a> -->
-            <a class="social-link" href="https://www.instagram.com/beefhelix/" target="_blank" rel="noopener">Instagram</a>
+            <!-- <a class="contact-link" href="mailto:{{contact.email}}">{{contact.email}}</a> -->
+            <a class="social-link" href="{{contact.instagram_url}}" target="_blank" rel="noopener">{{contact.instagram_label}}</a>
             <!-- <a class="social-link" href="#" target="_blank" rel="noopener">Vimeo</a> -->
-            <p class="copyright">&copy; 2026</p>
+            <p class="copyright">{{site.copyright}}</p>
           </div>
         </div>
       </aside>
@@ -47,7 +48,7 @@
 
         <!-- Mobile header (logo + menu toggle) -->
         <div class="mobile-header">
-          <a class="logo mobile-logo" data-page="visual" href="#">Ben Felix</a>
+          <a class="logo mobile-logo" data-page="visual" href="#">{{site.name}}</a>
           <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
             <span class="toggle-bar"></span>
             <span class="toggle-bar"></span>
@@ -56,12 +57,13 @@
 
         <!-- Work page -->
         <div class="page" id="page-visual">
-          <p class="page-blurb">Blurb here about the things you like to draw.</p>
+          <p class="page-blurb">{{visual_page.blurb}}</p>
           <div class="filters" id="filters">
-            <button class="filter active" data-filter="all">All</button>
-            <button class="filter" data-filter="animation">Animation</button>
-            <button class="filter" data-filter="motion">Motion Design</button>
-            <button class="filter" data-filter="illustration">Illustration</button>
+            <button class="filter active" data-filter="latest">{{labels.latest}}</button>
+            <button class="filter" data-filter="all">{{labels.all}}</button>
+            <button class="filter" data-filter="animation">{{project_categories.animation}}</button>
+            <!-- Hidden until there are motion design projects: <button class="filter" data-filter="motion">{{project_categories.motion}}</button> -->
+            <button class="filter" data-filter="illustration">{{project_categories.illustration}}</button>
           </div>
           <div class="grid" id="grid"></div>
         </div>
@@ -70,42 +72,11 @@
         <div class="page hidden" id="page-process">
           <div class="inner-page">
             <header class="inner-header">
-              <h1 class="inner-title">Process</h1>
-              <p class="inner-sub">A look into how the work gets made.</p>
+              <h1 class="inner-title">{{process_page.title}}</h1>
+              <p class="inner-sub">{{process_page.intro}}</p>
             </header>
             <div class="process-grid" id="processGrid"></div>
-            <div class="process-list">
-              <div class="process-item">
-                <div class="process-num">01</div>
-                <div class="process-img-wrap">
-                  <div class="process-placeholder" style="background: linear-gradient(145deg, #e8d0c0 0%, #c8a888 60%, #a87050 100%)"></div>
-                </div>
-                <div class="process-desc">
-                  <h3>Research &amp; Concept</h3>
-                  <p>Every project starts with deep listening — to the brief, the audience, the visual context. Sketches, mood boards, and reference hunting until something clicks.</p>
-                </div>
-              </div>
-              <div class="process-item">
-                <div class="process-num">02</div>
-                <div class="process-img-wrap">
-                  <div class="process-placeholder" style="background: linear-gradient(145deg, #c0cce8 0%, #8898c8 60%, #5060a0 100%)"></div>
-                </div>
-                <div class="process-desc">
-                  <h3>Design &amp; Storyboard</h3>
-                  <p>Building the visual language — character design, color systems, and frame-by-frame storyboards that map every beat before a single frame is animated.</p>
-                </div>
-              </div>
-              <div class="process-item">
-                <div class="process-num">03</div>
-                <div class="process-img-wrap">
-                  <div class="process-placeholder" style="background: linear-gradient(145deg, #d0e8c0 0%, #88c878 60%, #409040 100%)"></div>
-                </div>
-                <div class="process-desc">
-                  <h3>Animation &amp; Refinement</h3>
-                  <p>Motion breathes life into design. The craft is in the easing, the timing, the moments of stillness — iterated until nothing feels out of place.</p>
-                </div>
-              </div>
-            </div>
+            <div class="process-list" id="processSteps"></div>
           </div>
         </div>
 
@@ -113,17 +84,14 @@
         <div class="page hidden" id="page-about">
           <div class="about-layout">
             <div class="about-img-col">
-              <img class="about-bio-pic" src="/materials/workin.jpg" alt="Ben Felix">
+              <img class="about-bio-pic" src="/materials/workin.jpg" alt="{{site.name}}">
             </div>
             <div class="about-text-col">
-              <h1 class="inner-title">About</h1>
-              <div class="about-body">
-                <p>I'm Ben &mdash; an animator, motion designer, and illustrator creating work that moves. Based in [City], I make things for screens, stages, and everything in between.</p>
-                <p>My practice spans character animation, kinetic typography, brand motion, and illustrated narratives. I'm drawn to work with a distinct visual voice &mdash; something considered, a little strange, and entirely alive.</p>
-                <p>Past clients include [Client A], [Client B], and [Client C]. Currently available for select freelance projects.</p>
+              <h1 class="inner-title">{{about_page.title}}</h1>
+              <div class="about-body" id="aboutText">
                 <div class="about-links">
-                  <a class="contact-link" href="mailto:benjaminpfelix@gmail.com">benjaminpfelix@gmail.com</a>
-                  <a class="contact-link" href="https://www.instagram.com/beefhelix/" target="_blank" rel="noopener">Instagram</a>
+                  <a class="contact-link" href="mailto:{{contact.email}}">{{contact.email}}</a>
+                  <a class="contact-link" href="{{contact.instagram_url}}" target="_blank" rel="noopener">{{contact.instagram_label}}</a>
                   <!-- <a class="contact-link" href="#" target="_blank" rel="noopener">Vimeo</a> -->
                 </div>
               </div>
@@ -133,26 +101,26 @@
 
         <!-- Writing page -->
         <div class="page hidden" id="page-writing">
-          <p class="page-blurb">Blurb here about the things you like to write about.</p>
+          <p class="page-blurb">{{writing_page.blurb}}</p>
           <div class="filters" id="writingFilters">
-            <button class="filter active" data-filter="all">All</button>
-            <button class="filter" data-filter="script">Script</button>
-            <button class="filter" data-filter="treatment">Treatment</button>
-            <button class="filter" data-filter="storyboard">Storyboard</button>
-            <button class="filter" data-filter="essay">Essay</button>
+            <button class="filter active" data-filter="all">{{labels.all}}</button>
+            <button class="filter" data-filter="script">{{writing_types.script}}</button>
+            <button class="filter" data-filter="treatment">{{writing_types.treatment}}</button>
+            <button class="filter" data-filter="storyboard">{{writing_types.storyboard}}</button>
+            <button class="filter" data-filter="essay">{{writing_types.essay}}</button>
           </div>
           <div class="writing-list" id="writingList"></div>
         </div>
 
         <!-- Fishtank page -->
         <div class="page hidden" id="page-fishtank">
-          <p class="page-blurb">Just some fish.</p>
+          <p class="page-blurb">{{fishtank_page.blurb}}</p>
           <div class="tank-wrap" id="tank-canvas-wrap"></div>
         </div>
 
         <!-- Project detail page -->
         <div class="page hidden" id="page-detail">
-          <button class="back-btn" id="backBtn">&larr; Back</button>
+          <button class="back-btn" id="backBtn">{{labels.back}}</button>
           <div class="detail-wrap" id="detailWrap"></div>
         </div>
 

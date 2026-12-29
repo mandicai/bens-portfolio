@@ -81,8 +81,8 @@ button {
 
 .bio-pic {
   display: block;
-  width: 125px;
-  height: 125px;
+  width: 200px;
+  height: 200px;
   object-fit: cover;
   margin-bottom: 16px;
   clip-path: polygon(12% 0%, 100% 0%, 88% 100%, 0% 100%);
@@ -90,7 +90,7 @@ button {
 
 .logo {
   display: block;
-  font-family: var(--display);
+  font-family: var(--serif);
   font-size: 45px;
   font-weight: 400;
   letter-spacing: 0.01em;
@@ -116,7 +116,7 @@ button {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  margin-top: 56px;
+  margin-top: 36px;
   flex-shrink: 0;
 }
 
@@ -194,15 +194,20 @@ button {
   font-weight: 300;
   line-height: 1.7;
   color: var(--muted);
-  max-width: 560px;
+  white-space: pre-line; /* keep line breaks and blank lines from content.yaml */
   margin-bottom: 36px;
+}
+
+.page-blurb:empty {
+  display: none;
 }
 
 /* ===== FILTERS ===== */
 .filters {
   display: flex;
+  flex-wrap: wrap;
   gap: 28px;
-  margin-bottom: 36px;
+  /* margin-bottom: 36px; */
   padding-bottom: 20px;
   border-bottom: 1px solid var(--border);
 }
@@ -231,7 +236,8 @@ button {
 /* ===== PROJECT GRID ===== */
 .grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  /* As many cards per row as fit, each at least 220px wide */
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 18px;
 }
 
@@ -325,6 +331,69 @@ button {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
+}
+
+/* ===== FADE BETWEEN FILTERS ===== */
+#grid {
+  transition: opacity 0.4s ease-in-out; /* fade in */
+}
+
+#grid.fading {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease-in-out; /* fade out; matches FADE_OUT_MS in main.ts */
+}
+
+/* The whole grid fades as one, so skip the card-by-card entrance */
+#grid.no-stagger .card,
+#grid.no-stagger .latest-item {
+  animation: none;
+}
+
+/* ===== LATEST (video beside its description) ===== */
+.grid.latest {
+  grid-template-columns: 1fr;
+  gap: 64px;
+}
+
+.latest-item {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  align-items: start;
+  animation: fadeUp 0.4s var(--ease) both;
+}
+
+.latest-item .detail-hero { margin-top: 0; }
+.latest-item .detail-body { margin-top: 20px; }
+
+.latest-title {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.latest-more {
+  margin-top: 12px;
+}
+
+.video-embed {
+  display: block;
+  width: 100%;
+  max-width: 960px;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
+.video-embed.vertical {
+  max-width: 400px;
+  aspect-ratio: 9 / 16;
+}
+
+.watch-link {
+  display: inline-block;
+  margin-top: 16px;
 }
 
 /* ===== INNER PAGES ===== */
@@ -668,8 +737,13 @@ button {
   }
 
   .grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
     gap: 14px;
+  }
+
+  .latest-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
   }
 
   .card.full,

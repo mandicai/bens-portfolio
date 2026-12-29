@@ -1,0 +1,554 @@
+# ============================================================
+#  WEBSITE TEXT
+#  Every word on the site lives here. Edit, save, done.
+#
+#  HOW TO EDIT
+#  - Change the text to the right of the colon. Leave the names on the
+#    left (like "title:") alone, and keep the indentation as it is.
+#  - If one-line text contains a colon or a #, wrap it in "double quotes":
+#        title: "Bloom: A Brand Treatment"
+#  - Text after a | can run over many lines and needs no quotes. Keep it
+#    indented. Leave a blank line between paragraphs.
+#  - Lines starting with # (like these) are notes. Visitors never see them.
+# ============================================================
+
+# ---------- Whole site ----------
+site:
+  name: Ben Felix
+  tagline: Animator · Writer · Illustrator
+  browser_title: Ben Felix — Animator & Writer
+  search_description: Ben Felix — Animator & Writer   # shown in Google results
+  copyright: © 2026
+
+contact:
+  email: benjaminpfelix@gmail.com
+  instagram_label: Instagram
+  instagram_url: https://www.instagram.com/beefhelix/
+
+# ---------- Menu ----------
+menu:
+  visual: Visual & Video
+  writing: Writing
+  process: Process
+  about: About
+  fishtank: Fishtank
+
+# ---------- Small labels and buttons ----------
+labels:
+  all: All
+  latest: Latest
+  watch: Watch video →
+  more: More about this →
+  back: ← Back
+  read: Read →
+  category: Category
+  type: Type
+  year: Year
+  tools: Tools
+  no_writing: No pieces in this category yet.
+
+# Names of the project categories (filter buttons and project pages)
+project_categories:
+  animation: Animation
+  motion: Motion Design
+  illustration: Illustration
+
+# Names of the writing types (filter buttons and writing pages)
+writing_types:
+  script: Script
+  treatment: Treatment
+  storyboard: Storyboard
+  essay: Essay
+
+# ---------- Visual Work page ----------
+visual_page:
+  blurb: |
+    I'm a Chicago-based motion designer, animator, and video editor with over a decade of experience bringing ideas to life across animation, illustrating, advertising, and independent film. I've produced short films, sketches, and social media content with various independent film groups. I’m most proud of the shorts Bad Eggs (StiffBrew Productions) and Rooting Around (Eat Before Swimming Productions) which I wrote, directed, and acted in.
+
+    I draw and animate as well. I have illustrated for both a children’s book and informational cartoons. This past year I was a staff animator for an animated pilot with Serious Fools Entertainment. Most recently my animation work has been used in a series of explainer videos for a tech startup called Brain-CA. I partnered with them to develop scripts and cartoon explanations to help describe high level concepts about their technology. I used Procreate and After Effects to design, draw, and animate those videos.
+
+    I love to write. In my freetime, I write scripts and short stories that I can draw along with. I’d love to turn some into animated shows or films someday!
+
+# ---------- Writing page ----------
+writing_page:
+  blurb: Blurb here about the things you like to write about.
+
+# ---------- Fishtank page ----------
+fishtank_page:
+  blurb: Just some fish.
+
+# ---------- Process page ----------
+process_page:
+  title: Process
+  intro: A look into how the work gets made.
+  steps:
+    - title: Research & Concept
+      text: |
+        Every project starts with deep listening — to the brief, the audience, the visual context. Sketches, mood boards, and reference hunting until something clicks.
+
+    - title: Design & Storyboard
+      text: |
+        Building the visual language — character design, color systems, and frame-by-frame storyboards that map every beat before a single frame is animated.
+
+    - title: Animation & Refinement
+      text: |
+        Motion breathes life into design. The craft is in the easing, the timing, the moments of stillness — iterated until nothing feels out of place.
+
+# ---------- About page ----------
+about_page:
+  title: About
+  text: |
+    I'm a Chicago-based motion designer, animator, and video editor with over a decade of experience bringing ideas to life across animation, illustrating, advertising, and independent film. I've produced short films, sketches, and social media content with various independent film groups. I’m most proud of the shorts Bad Eggs (StiffBrew Productions) and Rooting Around (Eat Before Swimming Productions) which I wrote, directed, and acted in.
+
+    I draw and animate as well. I have illustrated for both a children’s book and informational cartoons. This past year I was a staff animator for an animated pilot with Serious Fools Entertainment. Most recently my animation work has been used in a series of explainer videos for a tech startup called Brain-CA. I partnered with them to develop scripts and cartoon explanations to help describe high level concepts about their technology. I used Procreate and After Effects to design, draw, and animate those videos.
+
+    I love to write. In my freetime, I write scripts and short stories that I can draw along with. I’d love to turn some into animated shows or films someday!
+
+# ---------- Projects (Visual Work) ----------
+# The name above each project (like "apple-box:") connects the text to its
+# picture or video, so don't change it. Pictures, categories and the order
+# of projects are set in src/main.ts.
+projects:
+  # Fields left blank, or still saying "Description here.", "Details here." or
+  # "Tools used to make this here.", are not shown on the site.
+  # "latest: true" also shows a project under the Latest filter.
+  # Latest shows only the "description"; the project's own page adds the "detail".
+  # "video_link" takes a YouTube, Vimeo or Instagram link and plays it on the page.
+  or-nurse-stories:
+    title: O.R. Nurse Stories
+    year: 2026
+    latest: true
+    video_link:
+    description: |
+      A series of short videos using animation to visualize stories from audio interviews that I conducted with an anonymous O.R. nurse.
+    detail: |
+      The characters are all hand-drawn in Procreate using a smear-heavy cell animation style and compiling everything in After Effects where I am able to subtly transition between fully cell-drawn sequences and more motion controlled elements (even some fully rigged characters).
+
+      For now, these are formatted and cut for social media. I’m making these all on my own and doing a lot of experimentation along the way. I’ve been developing the animation style and the general look as I go. As I continue sharing my work through these stories, I am hoping to further develop this concept into more substantial, longer-form piece.
+    tools: Procreate, After Effects
+
+  brain-ca-explainer-1:
+    title: Brain-CA Explainer
+    year: 2025
+    description: Description here.
+    detail: Details here.
+    tools: Tools used to make this here.
+
+  brain-ca-explainer-2:
+    title: Brain-CA Explainer Pt. 2
+    year: 2025
+    description: Description here.
+    detail: Details here.
+    tools: Tools used to make this here.
+
+  brain-ca-explainer-3:
+    title: Brain-CA Explainer Pt. 3
+    year: 2025
+    description: Description here.
+    detail: Details here.
+    tools: Tools used to make this here.
+
+  apple-box:
+    title: Apple Box
+    year: 2025
+    description: Description here.
+    detail: Details here.
+    tools: Tools used to make this here.
+
+  head-split:
+    title: Head Split
+    year: 2025
+    description: Description here.
+    detail: Details here.
+    tools: Tools used to make this here.
+
+  wine:
+    title: Wine
+    year: 2025
+    description: Description here.
+    detail: Details here.
+    tools: Tools used to make this here.
+
+  lady:
+    title: Lady
+    year: 2025
+    description: Description here.
+    detail: Details here.
+    tools: Tools used to make this here.
+
+  dream:
+    title: Dream
+    year: 2025
+    description: Description here.
+    detail: Details here.
+    tools: Tools used to make this here.
+
+  setting:
+    title: Setting
+    year: 2025
+    description: Description here.
+    detail: Details here.
+    tools: Tools used to make this here.
+
+  setting-field:
+    title: Setting in the Field
+    year: 2025
+    description: Description here.
+    detail: Details here.
+    tools: Tools used to make this here.
+
+  impression:
+    title: Impression
+    year: 2025
+    description: Description here.
+    detail: Details here.
+    tools: Tools used to make this here.
+
+  audience:
+    title: Audience
+    year: 2025
+    description: Description here.
+    detail: Details here.
+    tools: Tools used to make this here.
+
+  intro:
+    title: Intro
+    year: 2025
+    description: Description here.
+    detail: Details here.
+    tools: Tools used to make this here.
+
+  piss-guys:
+    title: Piss Guys
+    year: 2025
+    description: Description here.
+    detail: Details here.
+    tools: Tools used to make this here.
+
+  henry:
+    title: Henry the Knifethrower
+    year: 2025
+    description: Description here.
+    detail: Details here.
+    tools: Tools used to make this here.
+
+  judgement:
+    title: Judgement
+    year: 2025
+    description: Description here.
+    detail: Details here.
+    tools: Tools used to make this here.
+
+  class-1:
+    title: Class
+    year: 2025
+    description: Description here.
+    detail: Details here.
+    tools: Tools used to make this here.
+
+  toiletries:
+    title: Toiletries
+    year: 2025
+    description: Description here.
+    detail: Details here.
+    tools: Tools used to make this here.
+
+  heartzilla:
+    title: Heartzilla
+    year: 2025
+    description: Description here.
+    detail: Details here.
+    tools: Tools used to make this here.
+
+  murderman:
+    title: Murderman
+    year: 2025
+    description: Description here.
+    detail: Details here.
+    tools: Tools used to make this here.
+
+  saw-the-light:
+    title: Saw the Light
+    year: 2025
+    description: Description here.
+    detail: Details here.
+    tools: Tools used to make this here.
+
+  lady-drink:
+    title: Lady Drink
+    year: 2025
+    description: Description here.
+    detail: Details here.
+    tools: Tools used to make this here.
+
+  hannah:
+    title: Hannah
+    year: 2025
+    description: Description here.
+    detail: Details here.
+    tools: Tools used to make this here.
+
+  ben-jerry:
+    title: Ben and Jerry
+    year: 2025
+    description: Description here.
+    detail: Details here.
+    tools: Tools used to make this here.
+
+  john:
+    title: John
+    year: 2025
+    description: Description here.
+    detail: Details here.
+    tools: Tools used to make this here.
+
+  purplesleep:
+    title: Purple Sleep
+    year: 2025
+    description: Description here.
+    detail: Details here.
+    tools: Tools used to make this here.
+
+  agentman:
+    title: Agentman
+    year: 2025
+    description: Description here.
+    detail: Details here.
+    tools: Tools used to make this here.
+
+  alien:
+    title: Alien
+    year: 2025
+    description: Description here.
+    detail: Details here.
+    tools: Tools used to make this here.
+
+  # Sketches and comics. Anything left blank here is not shown.
+  class-2:
+    title: Class Pt. 2
+    year: 2025
+    description:
+    detail:
+    tools:
+
+  inglind:
+    title: Meanwhile in Inglind
+    year: 2025
+    description:
+    detail:
+    tools:
+
+  love:
+    title: Love
+    year: 2025
+    description:
+    detail:
+    tools:
+
+  richard:
+    title: Richard
+    year: 2025
+    description:
+    detail:
+    tools:
+
+  sketch:
+    title: Sketch
+    year: 2025
+    description:
+    detail:
+    tools:
+
+  sketch-2:
+    title: Sketch Pt. 2
+    year: 2025
+    description:
+    detail:
+    tools:
+
+  tedx:
+    title: TEDx
+    year: 2025
+    description:
+    detail:
+    tools:
+
+  thanksgiving-man:
+    title: Thanksgiving Man
+    year: 2025
+    description:
+    detail:
+    tools:
+
+  virus:
+    title: Virus
+    year: 2025
+    description:
+    detail:
+    tools:
+
+  waking-up:
+    title: Waking Up
+    year: 2025
+    description:
+    detail:
+    tools:
+
+  impaled:
+    title: Impaled
+    year: 2025
+    description:
+    detail:
+    tools:
+
+  camera:
+    title: Camera
+    year: 2025
+    description:
+    detail:
+    tools:
+
+# ---------- Writing pieces ----------
+# Shown in this order. To add a piece, copy a whole one (from its "- id:"
+# line down), paste it, and give it a new id.
+#   type: one of script, treatment, storyboard, essay
+#   text: start a line with ### to make it a heading.
+#         In scripts, start a paragraph with SCENE: CHARACTER: DIALOGUE:
+#         or ACTION: to give it that screenplay style.
+#   panels: storyboards use this list of captions instead of text.
+writings:
+  - id: night-walk-script
+    title: Night Walk
+    type: script
+    year: 2025
+    excerpt: |
+      A short film script following a night-shift worker through an imagined city at 3am. Companion piece to the animation of the same name.
+    text: |
+      SCENE: EXT. CITY STREET — NIGHT
+
+      The street is empty in the particular way that 3am streets are — not abandoned, just exhaled. One streetlight flickers; it has been flickering for months.
+
+      MAYA (30s, scrubs, worn shoes) walks with the practiced economy of someone who has done this walk a thousand times. She doesn't look up.
+
+      A cat watches from a stoop. Maya stops.
+
+      CHARACTER: MAYA
+
+      DIALOGUE: I know.
+
+      She keeps walking. The city opens: water in the distance, a bridge, the orange sodium glow of the port reflected in black water.
+
+      SCENE: EXT. BRIDGE — CONTINUOUS
+
+      She stops at the midpoint. For the first time she looks up — at the lights, at the water, at the sky which is doing something complicated between dark and not-dark.
+
+      ACTION: She exhales. Something releases.
+
+      CHARACTER: MAYA
+
+      DIALOGUE: (to no one)
+      Almost.
+
+      She turns and walks home. The streetlight keeps flickering.
+
+      SCENE: FADE OUT.
+
+  - id: bloom-treatment
+    title: "Bloom: A Brand Treatment"
+    type: treatment
+    year: 2025
+    excerpt: |
+      Brand motion treatment for a botanical startup — outlining the visual language, animation principles, and campaign approach.
+    text: |
+      ### Overview
+
+      Bloom is a botanical wellness brand built around the idea that growth is never linear. The motion system should embody this — not the clean arcs of conventional brand animation, but something that feels genuinely organic. Imperfect. Alive.
+
+      ### Visual Language
+
+      The primary motion metaphor is the time-lapse: things unfolding faster than the eye expects, revealing structure that would otherwise be invisible. Typography grows from a single point. Color bleeds rather than cuts. Nothing arrives instantly — everything arrives.
+
+      ### Animation Principles
+
+      Easing: natural, asymmetric. Fast in, slow out — mimicking the actual physics of growth. No bounce. No overshoot. The imperfect precision of something alive.
+
+      Color: the palette transitions between states rather than switching. Every cut is a dissolve at the color level. Whites hold warmth; greens tip slightly toward yellow, the way real plants do in real light.
+
+      ### Deliverables
+
+      Logo animation (3 versions: 3s, 6s, 15s), social motion system, campaign title card templates, and a motion style guide documenting easing curves and timing ratios for in-house use.
+
+  - id: on-stillness
+    title: On Stillness
+    type: essay
+    year: 2024
+    excerpt: |
+      An essay on the pause between frames — what stillness communicates in animation, and why the most important moment in a loop is often the one where nothing moves.
+    text: |
+      The hold is the hardest part to get right.
+
+      In animation we talk endlessly about motion — about timing and spacing, about the arcs that make a movement feel physical, about anticipation and follow-through. We have vocabulary for how things move. We have almost no vocabulary for how things stop.
+
+      But the pause is where meaning accumulates. A character who moves constantly communicates nothing about their inner life. It's the moment of stillness — the held breath, the glance that lands and stays — that reveals intention. The audience leans forward.
+
+      This is not about freeze frames. A freeze is a technical artifact, a thing that happens when nothing is keyframed. Stillness is a choice — a held pose that acknowledges its own duration, that knows the audience is watching and decides, for this moment, not to move. It's the difference between a photograph and a painting. One is captured; one is made.
+
+      The best loops I know are the ones where you could watch them indefinitely without boredom. Not because they are complex but because they breathe. They have a stillness inside the motion — a center around which everything else turns.
+
+      There is a particular quality to a well-held pose: it has weight without tension, presence without performance. The character exists in it rather than enduring it. Getting there usually means throwing away the first three versions and asking yourself what the character is actually doing, not what they are supposed to be doing.
+
+  - id: paper-world-storyboard
+    title: Paper World
+    type: storyboard
+    year: 2024
+    excerpt: |
+      Storyboard sequence for a short animated piece set in the Paper World universe — an explorer navigating a landscape made entirely from found paper.
+    panels:
+      - "Wide: the Paper Plains at dawn. Everything still."
+      - EXPLORER crests a ridge. Small against the landscape.
+      - "CU: boots on crinkled terrain. Each step sounds like paper."
+      - "POV: a valley below. A tower of folded paper rises from the center."
+      - Explorer descends. Wind rises — pages flutter at the edges of frame.
+      - At the tower base. It's enormous. Made from thousands of layered pages.
+      - "CU: a single page pressed against the surface. Text: almost legible."
+      - "Wide: Explorer and tower. The scale, finally, is understood."
+
+  - id: coastal-dream-treatment
+    title: "Coastal Dream: Festival Identity"
+    type: treatment
+    year: 2023
+    excerpt: |
+      Motion identity treatment for an independent film festival — on the aesthetic, typography choices, and the feeling the sequences should leave behind.
+    text: |
+      ### The Feeling
+
+      The festival takes place on the coast. That's the starting point — not the literal coast but the feeling of it. The quality of light at 5pm in autumn. The particular blue of a sky about to change. Distance.
+
+      ### Typography
+
+      The title treatment is slow. Slower than it probably should be. Letters arrive individually from the left edge of frame — not dramatically, the way blockbuster titles arrive, but quietly, the way you notice something that's been there the whole time. The festival name is complete before you realize it's been assembling.
+
+      ### Motion System
+
+      Everything moves at low speed with long eases. Nothing cuts; everything transitions. Color grading pushes toward the desaturated end of the palette — except the sky, which is allowed to be exactly as blue as it is.
+
+      ### Sound
+
+      The sequences should be scored, not sound-designed. Ambient scoring, not dramatic underscore. Something that could play in a gallery and not feel out of place. The festival will commission this separately; the motion should feel complete without it and better with it.
+
+  - id: pulse-notes
+    title: "Pulse: Working Notes"
+    type: essay
+    year: 2023
+    excerpt: |
+      Working notes from the making of Pulse — on translating transit data into visual rhythm, and what gets lost and found in the translation.
+    text: |
+      The data came as a CSV. 847,000 rows. Each row: a timestamp, a route number, a stop ID, a count of boardings and alightings.
+
+      My first instinct was to make it beautiful — to find the visual logic already present in the numbers and reveal it. This is the usual instinct with data visualization. The data knows something; the designer's job is to let it speak.
+
+      But transit data is not beautiful data. It is irregular, incomplete, and shaped by forces that have nothing to do with aesthetics: staffing shortages, signal failures, a Tuesday in February when it snowed. The pattern I found wasn't the shape of movement; it was the shape of constraint.
+
+      So I made that instead. Pulse is not an optimistic piece. The rhythm it finds is effortful — surges and pauses that mirror the experience of the network rather than an abstraction of it. Some people find it anxious to watch. That seems correct.
+
+      The lesson I keep arriving at, with data work: the most interesting thing is usually not the data but the gap in it. What didn't get counted. The route that stops running at 10pm. The neighborhood where the counts thin out and don't come back.
