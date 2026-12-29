@@ -269,20 +269,25 @@ export class FishTank {
     }
   }
 
-  private async loadAssets(): Promise<void> {
+  /** Loads each fish's files and returns the fish that are ready. One that fails is left out. */
+  private async loadFishTypes(): Promise<FishConfig[]> {
+    const ready: FishConfig[] = [];
     for (const config of FISH_TYPES) {
-      if (config.spritesheet) {
-        await PIXI.Assets.load(config.spritesheet);
-      } else if (config.sprite) {
-        await PIXI.Assets.load(config.sprite);
+      const file = config.spritesheet ?? config.sprite;
+      try {
+        if (file && !(await PIXI.Assets.load(file))) throw new Error(`Nothing loaded from ${file}`);
+        ready.push(config);
+      } catch (err) {
+        console.error(`[FishTank] Skipping "${config.name}": check its filename (${file}).`, err);
       }
     }
+    return ready;
   }
 
   private async spawnAll(): Promise<void> {
-    await this.loadAssets();
+    const fishTypes = await this.loadFishTypes();
     const b = this.tankBounds();
-    for (const config of FISH_TYPES) {
+    for (const config of fishTypes) {
       for (let i = 0; i < config.count; i++) {
         this.spawnFish(config, b);
       }

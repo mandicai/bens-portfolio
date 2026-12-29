@@ -190,7 +190,7 @@ A fish can be a **still picture** that glides around, or an **animation** with a
 
 ### Drawing your fish
 
-- **Face it to the right.** The site flips it when it swims left.
+- **Face it to the right.** The site flips it when it swims left. Reference `testfish.png` to see how it should look.
 - **Use a transparent background**, saved as a PNG.
 - **Crop close to the fish.** Empty space counts toward its size, so a fish on a big canvas comes out tiny.
 - **Keep it small.** About 200 to 300 pixels wide is plenty.
@@ -220,7 +220,7 @@ A fish can be a **still picture** that glides around, or an **animation** with a
 
 An animated fish needs a **sprite sheet**: one picture containing every frame, plus a small `.json` file that says where each frame is.
 
-**1. Export your frames.** Make a short loop where the last frame leads back into the first. About 8 to 12 frames is enough. Export them as separate PNGs with transparent backgrounds, all the same size, named after the fish, and numbered with zeros in front so they stay in order:
+**1. Export your frames.** Make a short loop where the last frame leads back into the first. About 8 to 12 frames is enough. Reference `testfish.png` to see how it should look. Export them as separate PNGs with transparent backgrounds, all the same size, named after the fish, and numbered with zeros in front so they stay in order:
 
 ```
 wiggles_00.png
@@ -289,7 +289,7 @@ You should get two files, `wiggles.png` and `wiggles.json`. Don't rename them af
 | Red X after editing `src/main.ts` or `fish-types.ts` | A missing comma, quote mark or `}` |
 | New work doesn't appear | The nickname isn't the same in `content.yaml` and `src/main.ts` |
 | Picture is broken | The filename doesn't match exactly, including capital letters and `.jpg` or `.png` |
-| No fish appear at all | A fish filename is wrong. One wrong name stops every fish from loading, so check the newest one |
+| A new fish doesn't appear | Its filename doesn't match exactly, or the `.png` for an animated fish is missing or was renamed. The other fish aren't affected |
 | Fish is tiny | Too much empty space around the drawing. Crop closer, or raise `minSize` and `maxSize` |
 | Fish swims backwards | The drawing faces left. Flip it to face right |
 
